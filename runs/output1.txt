@@ -1,0 +1,225 @@
+KAREZ-26 by Muhammad Bilal, CMS ID 600757
+>> ID 600757
+=== PART 0: PERSONAL PARAMETERS (ID 600757) ===
+N    = 15
+PCT  = 48
+VAR  = 1
+M    = 11
+Q    = 12500
+R    = 14
+C    = 17
+SM   = 6
+DIR  = 5
+KW   = 2
+KB   = 3
+NR   = 7
+K    = 23
+P0 SIGNATURE = 70810419
+>> ALL
+=== PART 0: PERSONAL PARAMETERS (ID 600757) ===
+N    = 15
+PCT  = 48
+VAR  = 1
+M    = 11
+Q    = 12500
+R    = 14
+C    = 17
+SM   = 6
+DIR  = 5
+KW   = 2
+KB   = 3
+NR   = 7
+K    = 23
+P0 SIGNATURE = 70810419
+=== PART 1: THE PEOPLE OF THE VALLEY ===
+  #    Code  Type    Size      Demand  Location
+  1  VQ-405     F      16       48000  (66, 19)
+  2  PT-825     R    3542      265650  (68, 85)
+  3  OL-374     R    2881      216075  (83, 20)
+  4  NW-415     S     816       16320  (41, 32)
+  5  OJ-492     R    4100      307500  (80, 99)
+  6  WV-684     R    2517      188775  (21, 32)
+  7  JT-403     R    2753      206475  (91, 89)
+  8  WO-261     F      43      129000  (73, 69)
+  9  KN-984     F      58      174000  (15, 4)
+ 10  CX-594     R    1347      101025  (46, 42)
+ 11  VC-616     R    2530      189750  (20, 76)
+ 12  QQ-160     R    2692      201900  (86, 79)
+ 13  BT-126     S    1144       22880  (75, 63)
+ 14  LE-984     R    1689      126675  (68, 36)
+ 15  JJ-315     S    1122       22440  (13, 50)
+By type (H, S, R, F):
+  Type H: 0 mohallas, demand = 0 litres
+  Type S: 3 mohallas, demand = 61640 litres
+  Type R: 9 mohallas, demand = 1803825 litres
+  Type F: 3 mohallas, demand = 351000 litres
+Total valley demand D = 2216465 litres
+P1 SIGNATURE = 332988197
+=== PART 2: SHARING THE WATER FAIRLY ===
+Available water V = 1063903 litres
+Policy A serving order: 13 15 4 5 2 3 7 12 11 6 14 10 9 8 1
+  #      Demand    Policy A    Policy B   Policy C
+  1       48000           0       23040       22326
+  2      265650      265650      127512      123560
+  3      216075      216075      103716      100502
+  4       16320       16320        7834       16320
+  5      307500      307500      147600      143026
+  6      188775           0       90612       87804
+  7      206475      206475       99108       96037
+  8      129000           0       61920       60001
+  9      174000           0       83520       80932
+ 10      101025           0       48492       46989
+ 11      189750           0       91080       88257
+ 12      201900        6563       96912       93909
+ 13       22880       22880       10982       22880
+ 14      126675           0       60804       58920
+ 15       22440       22440       10771       22440
+Measures:
+  Policy A: FULL=7, ZERO=7, MIN%=0, AVG%=46
+  Policy B: FULL=0, ZERO=0, MIN%=47, AVG%=47
+  Policy C: FULL=3, ZERO=0, MIN%=46, AVG%=56
+Demand threshold searches (count <= X):
+  X1 = 70926: answer=4, binary=4 comps, linear=5 comps
+  X2 = 50000: answer=4, binary=4 comps, linear=5 comps
+  X3 = 250000: answer=13, binary=4 comps, linear=14 comps
+P2 SIGNATURE = 570072551
+=== PART 3: THE EMERGENCY TANKER ===
+ Req   Litres  Priority
+   1     8500         5
+   2     4900         5
+   3     2900         8
+   4     4900         6
+   5     1900         2
+   6     6000         9
+   7     9000         4
+   8     3000         4
+   9     2400         9
+  10     4300         2
+  11     5100         7
+Best group requests: 3 6 9
+Best litres = 11300, Best priority = 26
+Calls: Version 1 = 4095, Version 2 = 409, Version 3 = 236
+SAME ANSWER IN ALL VERSIONS: YES
+Small test (requests 1..4, Q4 = 10600): best requests = 3 4 (7800 litres, priority 14), calls = 19
+P3 SIGNATURE = 722436574
+=== PART 4: MAP THE VALLEY ===
+Height map:
+ 366 356 354 350 336 315 289 279 270 256 230 234 245 265 282 299 309
+ 355 348 343 339 330 306 289 277 274 257 234 236 250 263 280 288 299
+ 375 362 358 354 347 335 316 310 302 287 263 270 279 294 299 306 310
+ 388 381 371 372 371 361 348 332 321 303 285 293 307 313 319 319 327
+ 406 393 392 392 394 388 367 347 328 314 301 315 325 331 332 339 347
+ 417 412 408 414 416 403 379 352 336 327 319 333 341 344 349 358 371
+ 429 420 423 426 427 413 387 362 348 338 331 341 347 349 357 369 383
+ 434 427 422 427 428 419 398 378 361 348 329 338 340 346 351 363 376
+ 442 427 420 419 424 423 414 398 379 353 331 331 339 340 343 349 362
+ 450 433 416 412 417 424 426 418 397 371 341 346 347 348 344 347 361
+ 463 441 420 407 408 420 430 432 419 393 370 370 372 367 363 370 386
+ 477 455 428 409 403 411 430 440 435 419 396 401 396 391 393 409 431
+ 492 469 440 415 401 409 427 446 447 436 421 421 418 412 421 449 474
+ 503 481 452 424 409 412 433 450 457 450 435 438 433 431 444 474 501
+Flow map:
+v v v > > > > > > > o < < < < < < 
+> > > > > > > > > > ^ < < < < < < 
+^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ 
+^ ^ ^ ^ ^ ^ ^ ^ ^ > ^ ^ ^ ^ ^ ^ ^ 
+^ ^ ^ ^ ^ ^ > > > > ^ # ^ ^ ^ ^ # 
+^ ^ ^ ^ ^ > > > > ^ ^ < ^ ^ ^ ^ < 
+^ ^ ^ ^ > > > > ^ ^ ^ < v ^ < < < 
+> ^ v v > > > > > > o < < < v v v 
+> > v v v > > ^ > > ^ o < < < < < 
+> > > v W < ^ > > > ^ ^ ^ ^ ^ < # 
+> > > o v < < ^ > > ^ ^ ^ ^ ^ ^ < 
+> > > > v < < < > ^ ^ ^ W ^ ^ ^ ^ 
+> > > > o < < < ^ ^ ^ ^ ^ ^ ^ ^ ^ 
+> > > > ^ < < < ^ > ^ ^ ^ ^ ^ < < 
+Basin map:
+A A A A A A A A A A A A A A A A A 
+A A A A A A A A A A A A A A A A A 
+A A A A A A A A A A A A A A A A A 
+A A A A A A A A A A A A A A A A A 
+A A A A A A A A A A A # A A A A # 
+A A A A A A A A A A A A A A A A A 
+A A A A A A A A A A A A B A A A A 
+A A F F B B B B B B B B B B C C C 
+F F F F G B B B B B B C C C C C C 
+F F F F G G B B B B B C C C C C # 
+F F F F E E E B B B B C C C C C C 
+E E E E E E E E B B B C D C C C C 
+E E E E E E E E B B B C D C C C C 
+E E E E E E E E B B B C D C C C C 
+Basin table:
+Basin  Sink(r,c)  Height  Kind     Cells     Water(L)
+  A    ( 0,10)      230  NATURAL    118       879000
+  B    ( 7,10)      329  NATURAL     35       123000
+  C    ( 8,11)      331  NATURAL     35         3000
+  D    (11,12)      396  WELL         3            0
+  E    (12, 4)      401  NATURAL     27        35400
+  F    (10, 3)      407  NATURAL     14        27000
+  G    ( 9, 4)      417  WELL         3        15000
+Calls: with memory = 463, without memory = 1572
+P4 SIGNATURE = 164088154
+=== PART 5: CONNECT THE RESERVOIRS ===
+Pipes (8): AB AG BC BD CF DE DG EF
+Matrix A:
+0 1 0 0 0 0 1 
+1 0 1 1 0 0 0 
+0 1 0 0 0 1 0 
+0 1 0 0 1 0 1 
+0 0 0 1 0 1 0 
+0 0 1 0 1 0 0 
+1 0 0 1 0 0 0 
+Diagonal of A^2 (and pipe count at each reservoir):
+  A: A^2=2, pipes=2
+  B: A^2=3, pipes=3
+  C: A^2=2, pipes=2
+  D: A^2=3, pipes=3
+  E: A^2=2, pipes=2
+  F: A^2=2, pipes=2
+  G: A^2=2, pipes=2
+Matrix W = A^K mod 1000003:
+  651758  692210  356226  502661   27801  236650  306463
+  692210    7981  901059  334264  383085  147377  502661
+  356226  901059  416050  383085  552784  900117   27801
+  502661  334264  383085    7981  901059  147377  692210
+   27801  383085  552784  901059  416050  900117  356226
+  236650  147377  900117  147377  900117  821457  236650
+  306463  502661   27801  692210  356226  236650  651758
+Multiplications: Method 1 = 22, Method 2 = 7
+Pipe plans: Kirchhoff = 19 (det calls = 1237), Groups = 19 (checked = 28)
+P5 SIGNATURE = 886785261
+=== PART 6: SMS REPORT AND BASIN SUPPLY ===
+SMS Report: KAREZ600757:17A/17A/17A/17A/11A#4A#/17A/12AB4A/2A2F10B3C/4FG6B6C/4F2G5B5C#/4F3E4B6C/8E3BCD4C/8E3BCD4C/8E3BCD4C
+Length = 110, SMS needed = 1, Hash = 144297549
+ROUND TRIP: OK
+  #    Code    Basin      Demand    Received  Pct
+  1  VQ-405        F       48000       27000   56%
+  2  PT-825        C      265650         718    0%
+  3  OL-374        E      216075       35400   16%
+  4  NW-415        A       16320       16320  100%
+  5  OJ-492        C      307500         831    0%
+  6  WV-684        A      188775      188775  100%
+  7  JT-403        C      206475         558    0%
+  8  WO-261        C      129000         348    0%
+  9  KN-984        A      174000      174000  100%
+ 10  CX-594        A      101025      101025  100%
+ 11  VC-616        A      189750      189750  100%
+ 12  QQ-160        C      201900         545    0%
+ 13  BT-126        B       22880       18817   82%
+ 14  LE-984        B      126675      104183   82%
+ 15  JJ-315        A       22440       22440  100%
+Totals: delivered = 880710 litres, cut off = 0, water left = 201690 litres
+P6 SIGNATURE = 828651452
+P0 SIGNATURE = 70810419
+P1 SIGNATURE = 332988197
+P2 SIGNATURE = 570072551
+P3 SIGNATURE = 722436574
+P4 SIGNATURE = 164088154
+P5 SIGNATURE = 886785261
+P6 SIGNATURE = 828651452
+FINAL = 466360722
+>> FIND vq-405
+FOUND: Mohalla 1 (VQ-405), type F, size 16, demand 48000, location (66, 19) in 4 comparisons.
+>> FIND zz-999
+NOT FOUND: ZZ-999 (4 comparisons).
+>> QUIT

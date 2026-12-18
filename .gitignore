@@ -1,0 +1,6 @@
+# Compiled binaries
+KAREZ_600757
+KAREZ_600757.exe
+*.exe
+*.out
+*.o

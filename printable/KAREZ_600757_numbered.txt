@@ -1,0 +1,1734 @@
+   1 | #include <iostream>
+   2 | #include <iomanip>
+   3 | 
+   4 | using namespace std;
+   5 | 
+   6 | // Global compile-time constants (no mutable global variables allowed)
+   7 | const int MAX_N = 25;
+   8 | const int MAX_M = 20;
+   9 | const int MAX_R = 25;
+  10 | const int MAX_C = 30;
+  11 | const int MAX_NR = 12;
+  12 | const int MAX_PIPES = 70;
+  13 | const int MAX_BASINS = 60;
+  14 | const int MAX_LINE = 101;
+  15 | const int MAX_WORDS = 35;
+  16 | const int MAX_REPORT = 2000;
+  17 | const long long SIG_MOD = 1000000007LL;
+  18 | const long long WALK_MOD = 1000003LL;
+  19 | const long long RNG_A = 48271LL;
+  20 | const long long RNG_M = 2147483647LL;
+  21 | 
+  22 | // ==================== Function Prototypes ====================
+  23 | // Utility and custom text functions
+  24 | int myAbs(int x);
+  25 | int strLen(const char s[]);
+  26 | int strCmp(const char a[], const char b[]);
+  27 | void strCopy(char dst[], const char src[]);
+  28 | void strToUpper(char s[]);
+  29 | int splitWords(const char line[], char words[][MAX_LINE], int maxW);
+  30 | bool textToInt(const char s[], int &val);
+  31 | bool textToSignedInt(const char s[], int &val);
+  32 | 
+  33 | // Part 0: RNG, parameters and signatures
+  34 | long long nextRandom(long long &state);
+  35 | long long rnd(long long &state, long long lo, long long hi);
+  36 | void startPart(long long &state, int id, int p);
+  37 | void addSig(long long &sig, long long x);
+  38 | void computeParams(int id, int params[]);
+  39 | long long runPart0(int id, bool show);
+  40 | 
+  41 | // Part 1: Mohallas
+  42 | int typeToNum(char t);
+  43 | bool codeExists(const char codes[][7], int count, const char cand[]);
+  44 | void generateMohallas(int id, int N, char mType[], int mSize[], char mCode[][7],
+  45 |                       int mLR[], int mLC[], long long mDem[], long long &totalD);
+  46 | long long computeSigP1(int N, const char mType[], const int mSize[],
+  47 |                        const char mCode[][7], const int mLR[], const int mLC[],
+  48 |                        const long long mDem[], long long totalD);
+  49 | void printPart1(int N, const char mType[], const int mSize[], const char mCode[][7],
+  50 |                 const int mLR[], const int mLC[], const long long mDem[],
+  51 |                 long long totalD, long long sigP1);
+  52 | long long runPart1(int id, bool show);
+  53 | 
+  54 | // Part 2: Water sharing and searching
+  55 | bool comesBeforeA(int a, int b, int varRule, const char mType[],
+  56 |                   const long long mDem[]);
+  57 | void sortPolicyAOrder(int N, int varRule, const char mType[],
+  58 |                       const long long mDem[], int order[]);
+  59 | void computePolicyA(int N, long long V, const int order[],
+  60 |                     const long long mDem[], long long allocA[]);
+  61 | void applyLargestRemainder(int count, long long water, const int idxs[],
+  62 |                            const long long mDem[], long long alloc[]);
+  63 | void computePolicyC(int N, long long V, const char mType[],
+  64 |                     const long long mDem[], long long allocC[]);
+  65 | void computeMeasures(int N, const long long mDem[], const long long alloc[],
+  66 |                      long long meas[]);
+  67 | void sortDemandsAsc(int N, const long long mDem[], long long sorted[]);
+  68 | int binaryCountLE(int N, const long long sorted[], long long X, int &cmps);
+  69 | int linearCountLE(int N, const long long sorted[], long long X, int &cmps);
+  70 | void printPart2(int N, long long V, const int orderA[], const long long mDem[],
+  71 |                 const long long allocA[], const long long allocB[],
+  72 |                 const long long allocC[], const long long mA[],
+  73 |                 const long long mB[], const long long mC[],
+  74 |                 const long long sRes[][4], long long sigP2);
+  75 | long long runPart2(int id, bool show);
+  76 | 
+  77 | // Part 3: Emergency tanker
+  78 | void generateTanker(int id, int M, int s[], int p[]);
+  79 | void updateBestTanker(int M, int curL, int curP, const int curPick[],
+  80 |                       int &bestL, int &bestP, int bestPick[]);
+  81 | void tankerV1(int idx, int M, int Q, const int s[], const int p[],
+  82 |               int curL, int curP, int curPick[], int &bestL, int &bestP,
+  83 |               int bestPick[], long long &calls);
+  84 | void tankerV2(int idx, int M, int Q, const int s[], const int p[],
+  85 |               int curL, int curP, int curPick[], int &bestL, int &bestP,
+  86 |               int bestPick[], long long &calls);
+  87 | void tankerV3(int idx, int M, int Q, const int s[], const int p[],
+  88 |               const int sufP[], int curL, int curP, int curPick[],
+  89 |               int &bestL, int &bestP, int bestPick[], long long &calls);
+  90 | void printPart3(int M, const int s[], const int p[], const int bestPick[],
+  91 |                 int bestL, int bestP, const long long calls[], bool sameAll,
+  92 |                 int q4, const int smPick[], int smL, int smP,
+  93 |                 long long smCalls, long long sigP3);
+  94 | long long runPart3(int id, bool show);
+  95 | 
+  96 | // Part 4: Valley height map, flow and basins
+  97 | void getDirOffsets(int dirCode, int dr[], int dc[], char dArrow[]);
+  98 | void smoothHeightMap(int R, int C, int SM, int h[][MAX_C]);
+  99 | void generateValleyMap(int id, int R, int C, int SM, int KW, int KB,
+ 100 |                        int h[][MAX_C], int cellType[][MAX_C], int rain[][MAX_C]);
+ 101 | void computeFlowMap(int R, int C, int dirCode, const int h[][MAX_C],
+ 102 |                     const int cellType[][MAX_C], int nextR[][MAX_C],
+ 103 |                     int nextC[][MAX_C], char flowMap[][MAX_C]);
+ 104 | void findSinkMemo(int r, int c, const int nextR[][MAX_C], const int nextC[][MAX_C],
+ 105 |                   int memoR[][MAX_C], int memoC[][MAX_C],
+ 106 |                   int &sr, int &sc, long long &calls);
+ 107 | void findSinkNoMemo(int r, int c, const int nextR[][MAX_C], const int nextC[][MAX_C],
+ 108 |                     int &sr, int &sc, long long &calls);
+ 109 | void sortSinks(int numBasins, int bSinkR[], int bSinkC[],
+ 110 |                int bSinkH[], int bIsWell[]);
+ 111 | void buildBasins(int R, int C, int dirCode, const int h[][MAX_C],
+ 112 |                  const int cellType[][MAX_C], const int rain[][MAX_C],
+ 113 |                  char flowMap[][MAX_C], char basinMap[][MAX_C], int &numBasins,
+ 114 |                  char bName[], int bSinkR[], int bSinkC[], int bSinkH[],
+ 115 |                  int bIsWell[], int bCells[], long long bWater[],
+ 116 |                  long long &callsMemo, long long &callsNoMemo);
+ 117 | long long computeSigP4(int R, int C, const int h[][MAX_C],
+ 118 |                        const char basinMap[][MAX_C], int numBasins,
+ 119 |                        const int bSinkR[], const int bSinkC[],
+ 120 |                        const int bCells[], const long long bWater[],
+ 121 |                        long long callsMemo, long long callsNoMemo);
+ 122 | void printHeightAndFlow(int R, int C, const int h[][MAX_C],
+ 123 |                         const char flowMap[][MAX_C], const char basinMap[][MAX_C],
+ 124 |                         bool showHeights);
+ 125 | void printBasinSummary(int numBasins, const char bName[], const int bSinkR[],
+ 126 |                        const int bSinkC[], const int bSinkH[], const int bIsWell[],
+ 127 |                        const int bCells[], const long long bWater[],
+ 128 |                        long long callsMemo, long long callsNoMemo,
+ 129 |                        bool showSig, long long sigP4);
+ 130 | long long runPart4(int id, bool show);
+ 131 | 
+ 132 | // Part 5: Reservoir pipe network
+ 133 | void generatePipes(int id, int NR, int A[][MAX_NR], int &numPipes,
+ 134 |                    int pipeU[], int pipeV[]);
+ 135 | void matMulMod(int NR, const long long X[][MAX_NR], const long long Y[][MAX_NR],
+ 136 |                long long Z[][MAX_NR], long long modVal);
+ 137 | void powerMatrixRec(int NR, const long long A[][MAX_NR], int k,
+ 138 |                     long long res[][MAX_NR], int &mults);
+ 139 | long long detRec(int s, const long long m[][MAX_NR], long long &calls);
+ 140 | void visitResRec(int u, int NR, const int adj[][MAX_NR], int vis[]);
+ 141 | void countPlansRec(int idx, int picked, int NR, int numPipes,
+ 142 |                    const int pipeU[], const int pipeV[], int adj[][MAX_NR],
+ 143 |                    long long &groups, long long &plans);
+ 144 | long long computeKirchhoffPlans(int NR, const int A[][MAX_NR], long long &detCalls);
+ 145 | void printPart5(int NR, int numPipes, const int pipeU[], const int pipeV[],
+ 146 |                 const int A[][MAX_NR], const long long a2Diag[],
+ 147 |                 const long long W[][MAX_NR], int mults1, int mults2,
+ 148 |                 long long plansDet, long long detCalls, long long groupsChecked,
+ 149 |                 long long plansGroup, long long sigP5);
+ 150 | long long runPart5(int id, bool show);
+ 151 | 
+ 152 | // Part 6: Control room, SMS report, basin supply and tests
+ 153 | void appendDigits(char buf[], int &pos, int num);
+ 154 | void encodeRLE(int R, int C, int id, const char basinMap[][MAX_C], char report[],
+ 155 |                int &repLen, int &smsNeeded, long long &repHash);
+ 156 | bool decodeAndVerifyRLE(int R, int C, const char report[],
+ 157 |                         const char basinMap[][MAX_C]);
+ 158 | void computeBasinSupply(int N, int R, int C, const int mLR[], const int mLC[],
+ 159 |                         const long long mDem[], const char basinMap[][MAX_C],
+ 160 |                         int numBasins, const char bName[],
+ 161 |                         const long long bWater[], char mBasin[],
+ 162 |                         long long mRecv[], long long &totDeliv,
+ 163 |                         int &cutOffCnt, long long &waterLeft);
+ 164 | long long computeSigP6(int N, int repLen, int smsNeeded, long long repHash,
+ 165 |                        const char mBasin[], const long long mRecv[],
+ 166 |                        long long totDeliv, long long waterLeft);
+ 167 | void printPart6(int N, const char mCode[][7], const long long mDem[],
+ 168 |                 const char report[], int repLen, int smsNeeded, long long repHash,
+ 169 |                 bool roundTripOk, const char mBasin[], const long long mRecv[],
+ 170 |                 long long totDeliv, int cutOffCnt, long long waterLeft,
+ 171 |                 long long sigP6);
+ 172 | long long runPart6(int id, bool show);
+ 173 | void runFindCommand(int id, const char query[]);
+ 174 | void handleTestMap(int dirCode, int r, int c);
+ 175 | void handleTestPipes(int n, int m);
+ 176 | void runAllOrSign(int id, bool showParts);
+ 177 | int getCommandCode(const char word[]);
+ 178 | void printHelp();
+ 179 | bool executeCommand(int cmd, char words[][MAX_LINE], int wc, bool &hasID, int &id);
+ 180 | void runControlRoom();
+ 181 | 
+ 182 | // ==================== Utility & Text Functions ====================
+ 183 | 
+ 184 | // Returns the absolute value of an integer without using <cmath>.
+ 185 | // Inputs: integer x. Output: non-negative absolute value of x.
+ 186 | int myAbs(int x) {
+ 187 |     return (x < 0) ? -x : x;
+ 188 | }
+ 189 | 
+ 190 | // Computes the length of a null-terminated character array.
+ 191 | // Inputs: C-string s. Output: number of characters before '\0'.
+ 192 | int strLen(const char s[]) {
+ 193 |     int len = 0;
+ 194 |     while (s[len] != '\0') len++;
+ 195 |     return len;
+ 196 | }
+ 197 | 
+ 198 | // Compares two C-strings lexicographically.
+ 199 | // Inputs: C-strings a and b. Output: negative if a<b, 0 if equal, positive if a>b.
+ 200 | int strCmp(const char a[], const char b[]) {
+ 201 |     int i = 0;
+ 202 |     while (a[i] != '\0' && b[i] != '\0') {
+ 203 |         if (a[i] != b[i]) return (int)a[i] - (int)b[i];
+ 204 |         i++;
+ 205 |     }
+ 206 |     return (int)a[i] - (int)b[i];
+ 207 | }
+ 208 | 
+ 209 | // Copies characters from source C-string to destination C-string.
+ 210 | // Inputs: source src. Output: destination dst filled with copy of src.
+ 211 | void strCopy(char dst[], const char src[]) {
+ 212 |     int i = 0;
+ 213 |     while (src[i] != '\0') {
+ 214 |         dst[i] = src[i];
+ 215 |         i++;
+ 216 |     }
+ 217 |     dst[i] = '\0';
+ 218 | }
+ 219 | 
+ 220 | // Converts all lowercase English letters in a C-string to uppercase in place.
+ 221 | // Inputs/Output: character array s modified to uppercase.
+ 222 | void strToUpper(char s[]) {
+ 223 |     for (int i = 0; s[i] != '\0'; i++) {
+ 224 |         if (s[i] >= 'a' && s[i] <= 'z') {
+ 225 |             s[i] = (char)(s[i] - 'a' + 'A');
+ 226 |         }
+ 227 |     }
+ 228 | }
+ 229 | 
+ 230 | // Splits an input line separated by spaces/tabs into individual words.
+ 231 | // Inputs: line and maxW capacity. Output: words array and count of words extracted.
+ 232 | int splitWords(const char line[], char words[][MAX_LINE], int maxW) {
+ 233 |     int w = 0, i = 0;
+ 234 |     while (line[i] != '\0' && w < maxW) {
+ 235 |         while (line[i] == ' ' || line[i] == '\t' || line[i] == '\r') i++;
+ 236 |         if (line[i] == '\0') break;
+ 237 |         int j = 0;
+ 238 |         while (line[i] != '\0' && line[i] != ' ' &&
+ 239 |                line[i] != '\t' && line[i] != '\r') {
+ 240 |             words[w][j++] = line[i++];
+ 241 |         }
+ 242 |         words[w][j] = '\0';
+ 243 |         w++;
+ 244 |     }
+ 245 |     return w;
+ 246 | }
+ 247 | 
+ 248 | // Converts a non-negative digit-only string (at most 9 digits) into an int.
+ 249 | // Inputs: C-string s. Outputs: returns true if valid and sets val via reference.
+ 250 | bool textToInt(const char s[], int &val) {
+ 251 |     int len = strLen(s);
+ 252 |     if (len == 0 || len > 9) return false;
+ 253 |     long long num = 0;
+ 254 |     for (int i = 0; i < len; i++) {
+ 255 |         if (s[i] < '0' || s[i] > '9') return false;
+ 256 |         num = num * 10LL + (s[i] - '0');
+ 257 |     }
+ 258 |     val = (int)num;
+ 259 |     return true;
+ 260 | }
+ 261 | 
+ 262 | // Converts an optional-sign integer string (used for TESTMAP heights) to int.
+ 263 | // Inputs: C-string s. Outputs: returns true if valid and sets val via reference.
+ 264 | bool textToSignedInt(const char s[], int &val) {
+ 265 |     int idx = 0, sign = 1;
+ 266 |     if (s[0] == '-') {
+ 267 |         sign = -1;
+ 268 |         idx = 1;
+ 269 |     }
+ 270 |     int len = strLen(s) - idx;
+ 271 |     if (len <= 0 || len > 9) return false;
+ 272 |     long long num = 0;
+ 273 |     for (int i = idx; s[i] != '\0'; i++) {
+ 274 |         if (s[i] < '0' || s[i] > '9') return false;
+ 275 |         num = num * 10LL + (s[i] - '0');
+ 276 |     }
+ 277 |     val = sign * (int)num;
+ 278 |     return true;
+ 279 | }
+ 280 | 
+ 281 | // ==================== Part 0: Personal Data & RNG ====================
+ 282 | 
+ 283 | // Advances the linear congruential random number generator by one step.
+ 284 | // Inputs/Output: state updated by reference; returns the new state value.
+ 285 | long long nextRandom(long long &state) {
+ 286 |     state = (state * RNG_A) % RNG_M;
+ 287 |     return state;
+ 288 | }
+ 289 | 
+ 290 | // Generates a deterministic pseudo-random integer in the range [lo, hi].
+ 291 | // Inputs: generator state (by reference), lower bound lo, upper bound hi.
+ 292 | long long rnd(long long &state, long long lo, long long hi) {
+ 293 |     return lo + nextRandom(state) % (hi - lo + 1);
+ 294 | }
+ 295 | 
+ 296 | // Initializes generator state for a specific part and performs 10 warm-up calls.
+ 297 | // Inputs: CMS ID and part number p. Output: warmed-up state via reference.
+ 298 | void startPart(long long &state, int id, int p) {
+ 299 |     state = (long long)id * 10LL + p;
+ 300 |     for (int i = 0; i < 10; i++) nextRandom(state);
+ 301 | }
+ 302 | 
+ 303 | // Updates a rolling polynomial signature with one non-negative value x.
+ 304 | // Inputs: value x. Input/Output: signature sig updated by reference.
+ 305 | void addSig(long long &sig, long long x) {
+ 306 |     sig = (sig * 31LL + x) % SIG_MOD;
+ 307 | }
+ 308 | 
+ 309 | // Computes all 13 personal parameters from the 6-digit CMS ID.
+ 310 | // Inputs: id. Output: params[0..12] filled in table order (N first, K last).
+ 311 | void computeParams(int id, int params[]) {
+ 312 |     params[0] = 12 + id % 7;                 // N
+ 313 |     params[1] = 40 + id % 31;                // PCT
+ 314 |     params[2] = id % 2;                      // VAR
+ 315 |     params[3] = 10 + id % 6;                 // M
+ 316 |     params[4] = 12000 + 500 * (id % 13);     // Q
+ 317 |     params[5] = 12 + id % 5;                 // R
+ 318 |     params[6] = 16 + (id / 10) % 7;          // C
+ 319 |     params[7] = 5 + (id / 100) % 3;          // SM
+ 320 |     params[8] = id % 8;                      // DIR
+ 321 |     params[9] = 2 + (id / 1000) % 3;         // KW
+ 322 |     params[10] = 3 + (id / 10000) % 4;       // KB
+ 323 |     params[11] = 6 + (id / 7) % 3;           // NR
+ 324 |     params[12] = 20 + id % 11;               // K
+ 325 | }
+ 326 | 
+ 327 | // Computes Part 0 parameters and P0 signature, printing them if show is true.
+ 328 | // Inputs: id and show flag. Output: returns P0 signature.
+ 329 | long long runPart0(int id, bool show) {
+ 330 |     int params[13];
+ 331 |     computeParams(id, params);
+ 332 |     long long sig = 0;
+ 333 |     for (int i = 0; i < 13; i++) addSig(sig, params[i]);
+ 334 |     if (show) {
+ 335 |         const char names[13][4] = {
+ 336 |             "N", "PCT", "VAR", "M", "Q", "R", "C",
+ 337 |             "SM", "DIR", "KW", "KB", "NR", "K"
+ 338 |         };
+ 339 |         cout << "=== PART 0: PERSONAL PARAMETERS (ID "
+ 340 |              << setfill('0') << setw(6) << id << setfill(' ') << ") ===\n";
+ 341 |         for (int i = 0; i < 13; i++) {
+ 342 |             cout << left << setw(5) << names[i] << "= " << params[i] << "\n";
+ 343 |         }
+ 344 |         cout << right << "P0 SIGNATURE = " << sig << "\n";
+ 345 |     }
+ 346 |     return sig;
+ 347 | }
+ 348 | 
+ 349 | // ==================== Part 1: The People of the Valley ====================
+ 350 | 
+ 351 | // Maps a mohalla type letter to its priority/signature code (H=1, S=2, R=3, F=4).
+ 352 | // Inputs: type letter t. Output: numeric type code 1..4.
+ 353 | int typeToNum(char t) {
+ 354 |     if (t == 'H') return 1;
+ 355 |     if (t == 'S') return 2;
+ 356 |     if (t == 'R') return 3;
+ 357 |     return 4;
+ 358 | }
+ 359 | 
+ 360 | // Checks whether a candidate mohalla code already exists among earlier mohallas.
+ 361 | // Inputs: existing codes array, count of earlier mohallas, candidate code.
+ 362 | bool codeExists(const char codes[][7], int count, const char cand[]) {
+ 363 |     for (int i = 0; i < count; i++) {
+ 364 |         if (strCmp(codes[i], cand) == 0) return true;
+ 365 |     }
+ 366 |     return false;
+ 367 | }
+ 368 | 
+ 369 | // Generates all N mohallas in the exact random-draw order required by Part 1.
+ 370 | // Inputs: id, N. Outputs: type, size, code, location, demand arrays and totalD.
+ 371 | void generateMohallas(int id, int N, char mType[], int mSize[], char mCode[][7],
+ 372 |                       int mLR[], int mLC[], long long mDem[], long long &totalD) {
+ 373 |     long long st = 0;
+ 374 |     startPart(st, id, 1);
+ 375 |     totalD = 0;
+ 376 |     for (int i = 0; i < N; i++) {
+ 377 |         long long t = rnd(st, 1, 100);
+ 378 |         int lo = 300, hi = 6000;
+ 379 |         long long rate = 75;
+ 380 |         if (t <= 8)       { mType[i] = 'H'; lo = 50;  hi = 400;  rate = 120;  }
+ 381 |         else if (t <= 20) { mType[i] = 'S'; lo = 200; hi = 1500; rate = 20;   }
+ 382 |         else if (t <= 40) { mType[i] = 'F'; lo = 5;   hi = 60;   rate = 3000; }
+ 383 |         else              { mType[i] = 'R'; }
+ 384 |         mSize[i] = (int)rnd(st, lo, hi);
+ 385 |         char cand[7];
+ 386 |         do {
+ 387 |             cand[0] = (char)('A' + rnd(st, 0, 25));
+ 388 |             cand[1] = (char)('A' + rnd(st, 0, 25));
+ 389 |             int num = (int)rnd(st, 100, 999);
+ 390 |             cand[2] = '-';
+ 391 |             cand[3] = (char)('0' + num / 100);
+ 392 |             cand[4] = (char)('0' + (num / 10) % 10);
+ 393 |             cand[5] = (char)('0' + num % 10);
+ 394 |             cand[6] = '\0';
+ 395 |         } while (codeExists(mCode, i, cand));
+ 396 |         strCopy(mCode[i], cand);
+ 397 |         mLR[i] = (int)rnd(st, 0, 99);
+ 398 |         mLC[i] = (int)rnd(st, 0, 99);
+ 399 |         mDem[i] = (long long)mSize[i] * rate;
+ 400 |         totalD += mDem[i];
+ 401 |     }
+ 402 | }
+ 403 | 
+ 404 | // Computes the Part 1 signature over all mohalla fields and total demand D.
+ 405 | // Inputs: N, mohalla arrays, totalD. Output: P1 signature value.
+ 406 | long long computeSigP1(int N, const char mType[], const int mSize[],
+ 407 |                        const char mCode[][7], const int mLR[], const int mLC[],
+ 408 |                        const long long mDem[], long long totalD) {
+ 409 |     long long s = 0;
+ 410 |     for (int i = 0; i < N; i++) {
+ 411 |         addSig(s, typeToNum(mType[i]));
+ 412 |         addSig(s, mSize[i]);
+ 413 |         for (int k = 0; k < 6; k++) addSig(s, (int)mCode[i][k]);
+ 414 |         addSig(s, mLR[i]);
+ 415 |         addSig(s, mLC[i]);
+ 416 |         addSig(s, mDem[i]);
+ 417 |     }
+ 418 |     addSig(s, totalD);
+ 419 |     return s;
+ 420 | }
+ 421 | 
+ 422 | // Prints the mohalla table, per-type totals (H, S, R, F), total D, and P1 sig.
+ 423 | // Inputs: N, mohalla arrays, totalD, sigP1. Output: formatted Part 1 report.
+ 424 | void printPart1(int N, const char mType[], const int mSize[], const char mCode[][7],
+ 425 |                 const int mLR[], const int mLC[], const long long mDem[],
+ 426 |                 long long totalD, long long sigP1) {
+ 427 |     cout << "=== PART 1: THE PEOPLE OF THE VALLEY ===\n";
+ 428 |     cout << setw(3) << "#" << "  " << setw(6) << "Code" << "  " << setw(4) << "Type"
+ 429 |          << "  " << setw(6) << "Size" << "  " << setw(10) << "Demand"
+ 430 |          << "  " << "Location\n";
+ 431 |     int cnt[4] = {0, 0, 0, 0};
+ 432 |     long long sumT[4] = {0, 0, 0, 0};
+ 433 |     for (int i = 0; i < N; i++) {
+ 434 |         int ti = typeToNum(mType[i]) - 1;
+ 435 |         cnt[ti]++;
+ 436 |         sumT[ti] += mDem[i];
+ 437 |         cout << setw(3) << (i + 1) << "  " << setw(6) << mCode[i] << "  "
+ 438 |              << setw(4) << mType[i] << "  " << setw(6) << mSize[i] << "  "
+ 439 |              << setw(10) << mDem[i] << "  (" << mLR[i] << ", " << mLC[i] << ")\n";
+ 440 |     }
+ 441 |     const char labels[4] = {'H', 'S', 'R', 'F'};
+ 442 |     cout << "By type (H, S, R, F):\n";
+ 443 |     for (int k = 0; k < 4; k++) {
+ 444 |         cout << "  Type " << labels[k] << ": " << cnt[k]
+ 445 |              << " mohallas, demand = " << sumT[k] << " litres\n";
+ 446 |     }
+ 447 |     cout << "Total valley demand D = " << totalD << " litres\n";
+ 448 |     cout << "P1 SIGNATURE = " << sigP1 << "\n";
+ 449 | }
+ 450 | 
+ 451 | // Runs Part 1 for the given ID, optionally prints output, and returns P1 sig.
+ 452 | // Inputs: id and show flag. Output: returns P1 signature.
+ 453 | long long runPart1(int id, bool show) {
+ 454 |     int params[13];
+ 455 |     computeParams(id, params);
+ 456 |     char mType[MAX_N], mCode[MAX_N][7];
+ 457 |     int mSize[MAX_N], mLR[MAX_N], mLC[MAX_N];
+ 458 |     long long mDem[MAX_N], totalD = 0;
+ 459 |     generateMohallas(id, params[0], mType, mSize, mCode, mLR, mLC, mDem, totalD);
+ 460 |     long long sig = computeSigP1(params[0], mType, mSize, mCode, mLR, mLC, mDem, totalD);
+ 461 |     if (show) {
+ 462 |         printPart1(params[0], mType, mSize, mCode, mLR, mLC, mDem, totalD, sig);
+ 463 |     }
+ 464 |     return sig;
+ 465 | }
+ 466 | 
+ 467 | // ==================== Part 2: Sharing the Water Fairly ====================
+ 468 | 
+ 469 | // Determines if mohalla index a precedes mohalla index b under Policy A rules.
+ 470 | // Inputs: indices a, b, varRule (0 or 1), mType[], mDem[]. Output: bool result.
+ 471 | bool comesBeforeA(int a, int b, int varRule, const char mType[],
+ 472 |                   const long long mDem[]) {
+ 473 |     int ta = typeToNum(mType[a]), tb = typeToNum(mType[b]);
+ 474 |     if (ta != tb) return ta < tb;
+ 475 |     if (mDem[a] != mDem[b]) {
+ 476 |         return (varRule == 0) ? (mDem[a] < mDem[b]) : (mDem[a] > mDem[b]);
+ 477 |     }
+ 478 |     return a < b;
+ 479 | }
+ 480 | 
+ 481 | // Builds the Policy A serving order using selection sort without altering data.
+ 482 | // Inputs: N, varRule, mType[], mDem[]. Output: sorted 0-based indices in order[].
+ 483 | void sortPolicyAOrder(int N, int varRule, const char mType[],
+ 484 |                       const long long mDem[], int order[]) {
+ 485 |     for (int i = 0; i < N; i++) order[i] = i;
+ 486 |     for (int i = 0; i < N - 1; i++) {
+ 487 |         int best = i;
+ 488 |         for (int j = i + 1; j < N; j++) {
+ 489 |             if (comesBeforeA(order[j], order[best], varRule, mType, mDem)) {
+ 490 |                 best = j;
+ 491 |             }
+ 492 |         }
+ 493 |         int tmp = order[i];
+ 494 |         order[i] = order[best];
+ 495 |         order[best] = tmp;
+ 496 |     }
+ 497 | }
+ 498 | 
+ 499 | // Allocates available water V following the sorted Policy A serving order.
+ 500 | // Inputs: N, V, order[], mDem[]. Output: allocA[0..N-1].
+ 501 | void computePolicyA(int N, long long V, const int order[],
+ 502 |                     const long long mDem[], long long allocA[]) {
+ 503 |     long long rem = V;
+ 504 |     for (int i = 0; i < N; i++) {
+ 505 |         int idx = order[i];
+ 506 |         long long give = (rem >= mDem[idx]) ? mDem[idx] : rem;
+ 507 |         allocA[idx] = give;
+ 508 |         rem -= give;
+ 509 |     }
+ 510 | }
+ 511 | 
+ 512 | // Shares a given water amount proportionally using the largest remainder method.
+ 513 | // Inputs: count of selected mohallas, water, idxs[] (increasing), mDem[].
+ 514 | // Output: alloc[] filled at each selected index idxs[k].
+ 515 | void applyLargestRemainder(int count, long long water, const int idxs[],
+ 516 |                            const long long mDem[], long long alloc[]) {
+ 517 |     long long totalD = 0, rem[MAX_N], sumBase = 0;
+ 518 |     int used[MAX_N];
+ 519 |     for (int k = 0; k < count; k++) totalD += mDem[idxs[k]];
+ 520 |     for (int k = 0; k < count; k++) {
+ 521 |         int idx = idxs[k];
+ 522 |         alloc[idx] = (water * mDem[idx]) / totalD;
+ 523 |         rem[k] = (water * mDem[idx]) % totalD;
+ 524 |         used[k] = 0;
+ 525 |         sumBase += alloc[idx];
+ 526 |     }
+ 527 |     long long left = water - sumBase;
+ 528 |     for (long long e = 0; e < left; e++) {
+ 529 |         int best = -1;
+ 530 |         for (int k = 0; k < count; k++) {
+ 531 |             if (!used[k] && (best == -1 || rem[k] > rem[best] ||
+ 532 |                 (rem[k] == rem[best] && idxs[k] < idxs[best]))) {
+ 533 |                 best = k;
+ 534 |             }
+ 535 |         }
+ 536 |         if (best != -1) {
+ 537 |             alloc[idxs[best]]++;
+ 538 |             used[best] = 1;
+ 539 |         }
+ 540 |     }
+ 541 | }
+ 542 | 
+ 543 | // Custom Policy C: Guarantees Hospitals (H) and Schools (S) 100% demand first
+ 544 | // (if V allows), then shares remaining water proportionally (Policy B) among R & F.
+ 545 | // Inputs: N, V, mType[], mDem[]. Output: allocC[0..N-1].
+ 546 | void computePolicyC(int N, long long V, const char mType[],
+ 547 |                     const long long mDem[], long long allocC[]) {
+ 548 |     int pIdx[MAX_N], oIdx[MAX_N], pCnt = 0, oCnt = 0;
+ 549 |     long long pDem = 0;
+ 550 |     for (int i = 0; i < N; i++) {
+ 551 |         allocC[i] = 0;
+ 552 |         if (mType[i] == 'H' || mType[i] == 'S') {
+ 553 |             pIdx[pCnt++] = i;
+ 554 |             pDem += mDem[i];
+ 555 |         } else {
+ 556 |             oIdx[oCnt++] = i;
+ 557 |         }
+ 558 |     }
+ 559 |     if (pCnt > 0 && pDem >= V) {
+ 560 |         applyLargestRemainder(pCnt, V, pIdx, mDem, allocC);
+ 561 |         return;
+ 562 |     }
+ 563 |     for (int k = 0; k < pCnt; k++) allocC[pIdx[k]] = mDem[pIdx[k]];
+ 564 |     long long remWater = V - pDem;
+ 565 |     if (oCnt > 0 && remWater > 0) {
+ 566 |         applyLargestRemainder(oCnt, remWater, oIdx, mDem, allocC);
+ 567 |     }
+ 568 | }
+ 569 | 
+ 570 | // Computes FULL, ZERO, MIN%, and AVG% for a given allocation array.
+ 571 | // Inputs: N, mDem[], alloc[]. Output: meas[0..3] (FULL, ZERO, MIN%, AVG%).
+ 572 | void computeMeasures(int N, const long long mDem[], const long long alloc[],
+ 573 |                      long long meas[]) {
+ 574 |     long long fullCnt = 0, zeroCnt = 0, minPct = 101, sumPct = 0;
+ 575 |     for (int i = 0; i < N; i++) {
+ 576 |         if (alloc[i] == mDem[i]) fullCnt++;
+ 577 |         if (alloc[i] == 0) zeroCnt++;
+ 578 |         long long pct = (alloc[i] * 100LL) / mDem[i];
+ 579 |         if (pct < minPct) minPct = pct;
+ 580 |         sumPct += pct;
+ 581 |     }
+ 582 |     meas[0] = fullCnt;
+ 583 |     meas[1] = zeroCnt;
+ 584 |     meas[2] = minPct;
+ 585 |     meas[3] = sumPct / N;
+ 586 | }
+ 587 | 
+ 588 | // Copies mohalla demands and sorts the copy in ascending order via insertion sort.
+ 589 | // Inputs: N, mDem[]. Output: sorted[0..N-1] in non-decreasing order.
+ 590 | void sortDemandsAsc(int N, const long long mDem[], long long sorted[]) {
+ 591 |     for (int i = 0; i < N; i++) sorted[i] = mDem[i];
+ 592 |     for (int i = 1; i < N; i++) {
+ 593 |         long long key = sorted[i];
+ 594 |         int j = i - 1;
+ 595 |         while (j >= 0 && sorted[j] > key) {
+ 596 |             sorted[j + 1] = sorted[j];
+ 597 |             j--;
+ 598 |         }
+ 599 |         sorted[j + 1] = key;
+ 600 |     }
+ 601 | }
+ 602 | 
+ 603 | // Counts demands <= X in a sorted array using exact binary search rules.
+ 604 | // Inputs: N, sorted[], threshold X. Outputs: returns count and sets cmps.
+ 605 | int binaryCountLE(int N, const long long sorted[], long long X, int &cmps) {
+ 606 |     int lo = 0, hi = N;
+ 607 |     cmps = 0;
+ 608 |     while (lo < hi) {
+ 609 |         int mid = (lo + hi) / 2;
+ 610 |         cmps++;
+ 611 |         if (sorted[mid] <= X) lo = mid + 1;
+ 612 |         else hi = mid;
+ 613 |     }
+ 614 |     return lo;
+ 615 | }
+ 616 | 
+ 617 | // Counts demands <= X in a sorted array using exact linear search rules.
+ 618 | // Inputs: N, sorted[], threshold X. Outputs: returns count and sets cmps.
+ 619 | int linearCountLE(int N, const long long sorted[], long long X, int &cmps) {
+ 620 |     int pos = 0;
+ 621 |     cmps = 0;
+ 622 |     while (pos < N) {
+ 623 |         cmps++;
+ 624 |         if (sorted[pos] > X) break;
+ 625 |         pos++;
+ 626 |     }
+ 627 |     return pos;
+ 628 | }
+ 629 | 
+ 630 | // Prints Part 2 water sharing results, measures, search comparisons, and P2 sig.
+ 631 | // Inputs: N, V, orderA, demands, allocations, measures, sRes, sigP2.
+ 632 | void printPart2(int N, long long V, const int orderA[], const long long mDem[],
+ 633 |                 const long long allocA[], const long long allocB[],
+ 634 |                 const long long allocC[], const long long mA[],
+ 635 |                 const long long mB[], const long long mC[],
+ 636 |                 const long long sRes[][4], long long sigP2) {
+ 637 |     cout << "=== PART 2: SHARING THE WATER FAIRLY ===\n";
+ 638 |     cout << "Available water V = " << V << " litres\n";
+ 639 |     cout << "Policy A serving order:";
+ 640 |     for (int i = 0; i < N; i++) cout << " " << (orderA[i] + 1);
+ 641 |     cout << "\n";
+ 642 |     cout << setw(3) << "#" << "  " << setw(10) << "Demand" << "  "
+ 643 |          << setw(10) << "Policy A" << "  " << setw(10) << "Policy B" << "  "
+ 644 |          << setw(10) << "Policy C\n";
+ 645 |     for (int i = 0; i < N; i++) {
+ 646 |         cout << setw(3) << (i + 1) << "  " << setw(10) << mDem[i] << "  "
+ 647 |              << setw(10) << allocA[i] << "  " << setw(10) << allocB[i] << "  "
+ 648 |              << setw(10) << allocC[i] << "\n";
+ 649 |     }
+ 650 |     cout << "Measures:\n";
+ 651 |     cout << "  Policy A: FULL=" << mA[0] << ", ZERO=" << mA[1]
+ 652 |          << ", MIN%=" << mA[2] << ", AVG%=" << mA[3] << "\n";
+ 653 |     cout << "  Policy B: FULL=" << mB[0] << ", ZERO=" << mB[1]
+ 654 |          << ", MIN%=" << mB[2] << ", AVG%=" << mB[3] << "\n";
+ 655 |     cout << "  Policy C: FULL=" << mC[0] << ", ZERO=" << mC[1]
+ 656 |          << ", MIN%=" << mC[2] << ", AVG%=" << mC[3] << "\n";
+ 657 |     cout << "Demand threshold searches (count <= X):\n";
+ 658 |     for (int k = 0; k < 3; k++) {
+ 659 |         cout << "  X" << (k + 1) << " = " << sRes[k][0]
+ 660 |              << ": answer=" << sRes[k][1] << ", binary=" << sRes[k][2]
+ 661 |              << " comps, linear=" << sRes[k][3] << " comps\n";
+ 662 |     }
+ 663 |     cout << "P2 SIGNATURE = " << sigP2 << "\n";
+ 664 | }
+ 665 | 
+ 666 | // Runs Part 2 policies, measures, searches, optional print, and returns P2 sig.
+ 667 | // Inputs: id and show flag. Output: returns P2 signature.
+ 668 | long long runPart2(int id, bool show) {
+ 669 |     int params[13], mSize[MAX_N], mLR[MAX_N], mLC[MAX_N], orderA[MAX_N], idxs[MAX_N];
+ 670 |     char mType[MAX_N], mCode[MAX_N][7];
+ 671 |     long long mDem[MAX_N], aA[MAX_N], aB[MAX_N], aC[MAX_N], sorted[MAX_N];
+ 672 |     long long mA[4], mB[4], mC[4], sRes[3][4], totalD = 0, sig = 0;
+ 673 |     computeParams(id, params);
+ 674 |     int N = params[0];
+ 675 |     generateMohallas(id, N, mType, mSize, mCode, mLR, mLC, mDem, totalD);
+ 676 |     long long V = (totalD * (long long)params[1]) / 100LL;
+ 677 |     sortPolicyAOrder(N, params[2], mType, mDem, orderA);
+ 678 |     computePolicyA(N, V, orderA, mDem, aA);
+ 679 |     for (int i = 0; i < N; i++) idxs[i] = i;
+ 680 |     applyLargestRemainder(N, V, idxs, mDem, aB);
+ 681 |     computePolicyC(N, V, mType, mDem, aC);
+ 682 |     computeMeasures(N, mDem, aA, mA);
+ 683 |     computeMeasures(N, mDem, aB, mB);
+ 684 |     computeMeasures(N, mDem, aC, mC);
+ 685 |     sortDemandsAsc(N, mDem, sorted);
+ 686 |     long long xs[3] = {V / N, 50000LL, 250000LL};
+ 687 |     addSig(sig, V);
+ 688 |     for (int i = 0; i < N; i++) addSig(sig, aA[i]);
+ 689 |     for (int i = 0; i < N; i++) addSig(sig, aB[i]);
+ 690 |     for (int k = 0; k < 4; k++) addSig(sig, mA[k]);
+ 691 |     for (int k = 0; k < 4; k++) addSig(sig, mB[k]);
+ 692 |     for (int k = 0; k < 3; k++) {
+ 693 |         int bC = 0, lC = 0;
+ 694 |         int ans = binaryCountLE(N, sorted, xs[k], bC);
+ 695 |         linearCountLE(N, sorted, xs[k], lC);
+ 696 |         sRes[k][0] = xs[k]; sRes[k][1] = ans; sRes[k][2] = bC; sRes[k][3] = lC;
+ 697 |         addSig(sig, xs[k]); addSig(sig, ans); addSig(sig, bC); addSig(sig, lC);
+ 698 |     }
+ 699 |     if (show) printPart2(N, V, orderA, mDem, aA, aB, aC, mA, mB, mC, sRes, sig);
+ 700 |     return sig;
+ 701 | }
+ 702 | 
+ 703 | // ==================== Part 3: The Emergency Tanker ====================
+ 704 | 
+ 705 | // Generates M emergency tanker requests (size and priority) using Part 3 RNG.
+ 706 | // Inputs: id, M. Outputs: sizes s[0..M-1] and priorities p[0..M-1].
+ 707 | void generateTanker(int id, int M, int s[], int p[]) {
+ 708 |     long long st = 0;
+ 709 |     startPart(st, id, 3);
+ 710 |     for (int j = 0; j < M; j++) {
+ 711 |         s[j] = (int)rnd(st, 10, 90) * 100;
+ 712 |         p[j] = (int)rnd(st, 1, 9);
+ 713 |     }
+ 714 | }
+ 715 | 
+ 716 | // Replaces the best tanker group only if the candidate group is strictly better.
+ 717 | // Inputs: M, curL, curP, curPick[]. Outputs: bestL, bestP, bestPick[] updated.
+ 718 | void updateBestTanker(int M, int curL, int curP, const int curPick[],
+ 719 |                       int &bestL, int &bestP, int bestPick[]) {
+ 720 |     if (curP > bestP || (curP == bestP && curL < bestL)) {
+ 721 |         bestP = curP;
+ 722 |         bestL = curL;
+ 723 |         for (int i = 0; i < M; i++) bestPick[i] = curPick[i];
+ 724 |     }
+ 725 | }
+ 726 | 
+ 727 | // Recursive tanker search Version 1: explores both TAKE and SKIP unconditionally.
+ 728 | // Inputs: idx, M, Q, s[], p[], curL, curP, curPick[]. Outputs: best & calls.
+ 729 | void tankerV1(int idx, int M, int Q, const int s[], const int p[],
+ 730 |               int curL, int curP, int curPick[], int &bestL, int &bestP,
+ 731 |               int bestPick[], long long &calls) {
+ 732 |     calls++;
+ 733 |     if (idx == M) {
+ 734 |         if (curL <= Q) updateBestTanker(M, curL, curP, curPick, bestL, bestP, bestPick);
+ 735 |         return;
+ 736 |     }
+ 737 |     curPick[idx] = 1;
+ 738 |     tankerV1(idx + 1, M, Q, s, p, curL + s[idx], curP + p[idx],
+ 739 |              curPick, bestL, bestP, bestPick, calls);
+ 740 |     curPick[idx] = 0;
+ 741 |     tankerV1(idx + 1, M, Q, s, p, curL, curP,
+ 742 |              curPick, bestL, bestP, bestPick, calls);
+ 743 | }
+ 744 | 
+ 745 | // Recursive tanker search Version 2: skips TAKE branch if request exceeds Q.
+ 746 | // Inputs: idx, M, Q, s[], p[], curL, curP, curPick[]. Outputs: best & calls.
+ 747 | void tankerV2(int idx, int M, int Q, const int s[], const int p[],
+ 748 |               int curL, int curP, int curPick[], int &bestL, int &bestP,
+ 749 |               int bestPick[], long long &calls) {
+ 750 |     calls++;
+ 751 |     if (idx == M) {
+ 752 |         updateBestTanker(M, curL, curP, curPick, bestL, bestP, bestPick);
+ 753 |         return;
+ 754 |     }
+ 755 |     if (curL + s[idx] <= Q) {
+ 756 |         curPick[idx] = 1;
+ 757 |         tankerV2(idx + 1, M, Q, s, p, curL + s[idx], curP + p[idx],
+ 758 |                  curPick, bestL, bestP, bestPick, calls);
+ 759 |     }
+ 760 |     curPick[idx] = 0;
+ 761 |     tankerV2(idx + 1, M, Q, s, p, curL, curP,
+ 762 |              curPick, bestL, bestP, bestPick, calls);
+ 763 | }
+ 764 | 
+ 765 | // Recursive tanker search Version 3: adds priority upper-bound pruning to V2.
+ 766 | // Inputs: idx, M, Q, s[], p[], sufP[], curL, curP, curPick[]. Outputs: best & calls.
+ 767 | void tankerV3(int idx, int M, int Q, const int s[], const int p[],
+ 768 |               const int sufP[], int curL, int curP, int curPick[],
+ 769 |               int &bestL, int &bestP, int bestPick[], long long &calls) {
+ 770 |     calls++;
+ 771 |     if (curP + sufP[idx] < bestP) return;
+ 772 |     if (idx == M) {
+ 773 |         updateBestTanker(M, curL, curP, curPick, bestL, bestP, bestPick);
+ 774 |         return;
+ 775 |     }
+ 776 |     if (curL + s[idx] <= Q) {
+ 777 |         curPick[idx] = 1;
+ 778 |         tankerV3(idx + 1, M, Q, s, p, sufP, curL + s[idx], curP + p[idx],
+ 779 |                  curPick, bestL, bestP, bestPick, calls);
+ 780 |     }
+ 781 |     curPick[idx] = 0;
+ 782 |     tankerV3(idx + 1, M, Q, s, p, sufP, curL, curP,
+ 783 |              curPick, bestL, bestP, bestPick, calls);
+ 784 | }
+ 785 | 
+ 786 | // Prints Part 3 requests, best group, version call counts, small test, and P3 sig.
+ 787 | // Inputs: M, requests, best group, calls, sameAll, small test results, sigP3.
+ 788 | void printPart3(int M, const int s[], const int p[], const int bestPick[],
+ 789 |                 int bestL, int bestP, const long long calls[], bool sameAll,
+ 790 |                 int q4, const int smPick[], int smL, int smP,
+ 791 |                 long long smCalls, long long sigP3) {
+ 792 |     cout << "=== PART 3: THE EMERGENCY TANKER ===\n";
+ 793 |     cout << setw(4) << "Req" << "  " << setw(7) << "Litres" << "  "
+ 794 |          << setw(8) << "Priority\n";
+ 795 |     for (int i = 0; i < M; i++) {
+ 796 |         cout << setw(4) << (i + 1) << "  " << setw(7) << s[i] << "  "
+ 797 |              << setw(8) << p[i] << "\n";
+ 798 |     }
+ 799 |     cout << "Best group requests:";
+ 800 |     for (int i = 0; i < M; i++) if (bestPick[i]) cout << " " << (i + 1);
+ 801 |     cout << "\nBest litres = " << bestL << ", Best priority = " << bestP << "\n";
+ 802 |     cout << "Calls: Version 1 = " << calls[0] << ", Version 2 = " << calls[1]
+ 803 |          << ", Version 3 = " << calls[2] << "\n";
+ 804 |     cout << "SAME ANSWER IN ALL VERSIONS: " << (sameAll ? "YES" : "NO") << "\n";
+ 805 |     cout << "Small test (requests 1..4, Q4 = " << q4 << "): best requests =";
+ 806 |     for (int i = 0; i < 4; i++) if (smPick[i]) cout << " " << (i + 1);
+ 807 |     cout << " (" << smL << " litres, priority " << smP
+ 808 |          << "), calls = " << smCalls << "\n";
+ 809 |     cout << "P3 SIGNATURE = " << sigP3 << "\n";
+ 810 | }
+ 811 | 
+ 812 | // Runs all 3 tanker versions plus small test, prints if show, returns P3 sig.
+ 813 | // Inputs: id and show flag. Output: returns P3 signature.
+ 814 | long long runPart3(int id, bool show) {
+ 815 |     int params[13], s[MAX_M], p[MAX_M], cur[MAX_M], sufP[MAX_M + 1];
+ 816 |     int b1[MAX_M], b2[MAX_M], b3[MAX_M], smPick[MAX_M];
+ 817 |     computeParams(id, params);
+ 818 |     int M = params[3], Q = params[4];
+ 819 |     generateTanker(id, M, s, p);
+ 820 |     sufP[M] = 0;
+ 821 |     for (int i = M - 1; i >= 0; i--) sufP[i] = sufP[i + 1] + p[i];
+ 822 |     for (int i = 0; i < M; i++) cur[i] = b1[i] = b2[i] = b3[i] = smPick[i] = 0;
+ 823 |     int bL1 = 0, bP1 = 0, bL2 = 0, bP2 = 0, bL3 = 0, bP3 = 0, smL = 0, smP = 0;
+ 824 |     long long calls[3] = {0, 0, 0}, smCalls = 0, sig = 0;
+ 825 |     tankerV1(0, M, Q, s, p, 0, 0, cur, bL1, bP1, b1, calls[0]);
+ 826 |     tankerV2(0, M, Q, s, p, 0, 0, cur, bL2, bP2, b2, calls[1]);
+ 827 |     tankerV3(0, M, Q, s, p, sufP, 0, 0, cur, bL3, bP3, b3, calls[2]);
+ 828 |     bool sameAll = (bL1 == bL2 && bP1 == bP2 && bL1 == bL3 && bP1 == bP3);
+ 829 |     for (int i = 0; i < M; i++) {
+ 830 |         if (b1[i] != b2[i] || b1[i] != b3[i]) sameAll = false;
+ 831 |     }
+ 832 |     int q4 = (s[0] + s[1] + s[2] + s[3]) / 2;
+ 833 |     tankerV2(0, 4, q4, s, p, 0, 0, cur, smL, smP, smPick, smCalls);
+ 834 |     for (int i = 0; i < M; i++) { addSig(sig, s[i]); addSig(sig, p[i]); }
+ 835 |     for (int i = 0; i < M; i++) if (b1[i]) addSig(sig, i + 1);
+ 836 |     addSig(sig, bP1); addSig(sig, bL1);
+ 837 |     addSig(sig, calls[0]); addSig(sig, calls[1]); addSig(sig, calls[2]);
+ 838 |     addSig(sig, q4);
+ 839 |     for (int i = 0; i < 4; i++) if (smPick[i]) addSig(sig, i + 1);
+ 840 |     addSig(sig, smP); addSig(sig, smL); addSig(sig, smCalls);
+ 841 |     if (show) printPart3(M, s, p, b1, bL1, bP1, calls, sameAll, q4, smPick, smL, smP, smCalls, sig);
+ 842 |     return sig;
+ 843 | }
+ 844 | 
+ 845 | // ==================== Part 4: Map the Valley ====================
+ 846 | 
+ 847 | // Fills row/column offsets and arrow symbols for the student's DIR order (0..7).
+ 848 | // Inputs: dirCode (0..7). Outputs: dr[4], dc[4], dArrow[4].
+ 849 | void getDirOffsets(int dirCode, int dr[], int dc[], char dArrow[]) {
+ 850 |     const char orders[8][5] = {
+ 851 |         "NESW", "ESWN", "SWNE", "WNES", "NWSE", "WSEN", "SENW", "ENWS"
+ 852 |     };
+ 853 |     for (int k = 0; k < 4; k++) {
+ 854 |         char ch = orders[dirCode][k];
+ 855 |         if (ch == 'N')      { dr[k] = -1; dc[k] =  0; dArrow[k] = '^'; }
+ 856 |         else if (ch == 'E') { dr[k] =  0; dc[k] =  1; dArrow[k] = '>'; }
+ 857 |         else if (ch == 'S') { dr[k] =  1; dc[k] =  0; dArrow[k] = 'v'; }
+ 858 |         else                { dr[k] =  0; dc[k] = -1; dArrow[k] = '<'; }
+ 859 |     }
+ 860 | }
+ 861 | 
+ 862 | // Applies SM smoothing rounds to the height map using a separate temporary grid.
+ 863 | // Inputs: R, C, SM. Input/Output: height grid h[R][C] updated per round.
+ 864 | void smoothHeightMap(int R, int C, int SM, int h[][MAX_C]) {
+ 865 |     int tmp[MAX_R][MAX_C];
+ 866 |     const int dr[4] = {-1, 0, 1, 0}, dc[4] = {0, 1, 0, -1};
+ 867 |     for (int round = 0; round < SM; round++) {
+ 868 |         for (int i = 0; i < R; i++) {
+ 869 |             for (int j = 0; j < C; j++) {
+ 870 |                 int sum = h[i][j], cnt = 1;
+ 871 |                 for (int k = 0; k < 4; k++) {
+ 872 |                     int ni = i + dr[k], nj = j + dc[k];
+ 873 |                     if (ni >= 0 && ni < R && nj >= 0 && nj < C) {
+ 874 |                         sum += h[ni][nj];
+ 875 |                         cnt++;
+ 876 |                     }
+ 877 |                 }
+ 878 |                 tmp[i][j] = sum / cnt;
+ 879 |             }
+ 880 |         }
+ 881 |         for (int i = 0; i < R; i++) {
+ 882 |             for (int j = 0; j < C; j++) h[i][j] = tmp[i][j];
+ 883 |         }
+ 884 |     }
+ 885 | }
+ 886 | 
+ 887 | // Builds heights, smoothing, valley shape, wells, rocks, and rain in Part 4 order.
+ 888 | // Inputs: id, R, C, SM, KW, KB. Outputs: h, cellType (0=norm,1=well,2=rock), rain.
+ 889 | void generateValleyMap(int id, int R, int C, int SM, int KW, int KB,
+ 890 |                        int h[][MAX_C], int cellType[][MAX_C], int rain[][MAX_C]) {
+ 891 |     long long st = 0;
+ 892 |     startPart(st, id, 4);
+ 893 |     for (int i = 0; i < R; i++) {
+ 894 |         for (int j = 0; j < C; j++) { h[i][j] = (int)rnd(st, 0, 499); cellType[i][j] = 0; }
+ 895 |     }
+ 896 |     smoothHeightMap(R, C, SM, h);
+ 897 |     int cr = (int)rnd(st, 0, R - 1), cc = (int)rnd(st, 0, C - 1);
+ 898 |     for (int i = 0; i < R; i++) {
+ 899 |         for (int j = 0; j < C; j++) h[i][j] += 12 * (myAbs(i - cr) + myAbs(j - cc));
+ 900 |     }
+ 901 |     for (int w = 0; w < KW; w++) {
+ 902 |         int r = 0, c = 0;
+ 903 |         do { r = (int)rnd(st, 0, R - 1); c = (int)rnd(st, 0, C - 1); }
+ 904 |         while (cellType[r][c] != 0);
+ 905 |         cellType[r][c] = 1;
+ 906 |     }
+ 907 |     for (int b = 0; b < KB; b++) {
+ 908 |         int r = 0, c = 0;
+ 909 |         do { r = (int)rnd(st, 0, R - 1); c = (int)rnd(st, 0, C - 1); }
+ 910 |         while (cellType[r][c] != 0);
+ 911 |         cellType[r][c] = 2;
+ 912 |     }
+ 913 |     int sr = (int)rnd(st, 0, R - 1), sc = (int)rnd(st, 0, C - 1), P = (int)rnd(st, 60, 120);
+ 914 |     for (int i = 0; i < R; i++) {
+ 915 |         for (int j = 0; j < C; j++) {
+ 916 |             int val = P - 6 * (myAbs(i - sr) + myAbs(j - sc));
+ 917 |             rain[i][j] = (cellType[i][j] == 2 || val < 0) ? 0 : val;
+ 918 |         }
+ 919 |     }
+ 920 | }
+ 921 | 
+ 922 | // Determines each cell's downhill flow target and flow display character.
+ 923 | // Inputs: R, C, dirCode, h[][], cellType[][]. Outputs: nextR, nextC, flowMap.
+ 924 | void computeFlowMap(int R, int C, int dirCode, const int h[][MAX_C],
+ 925 |                     const int cellType[][MAX_C], int nextR[][MAX_C],
+ 926 |                     int nextC[][MAX_C], char flowMap[][MAX_C]) {
+ 927 |     int dr[4], dc[4];
+ 928 |     char dArrow[4];
+ 929 |     getDirOffsets(dirCode, dr, dc, dArrow);
+ 930 |     for (int i = 0; i < R; i++) {
+ 931 |         for (int j = 0; j < C; j++) {
+ 932 |             nextR[i][j] = nextC[i][j] = -1;
+ 933 |             if (cellType[i][j] == 2) { flowMap[i][j] = '#'; continue; }
+ 934 |             if (cellType[i][j] == 1) { flowMap[i][j] = 'W'; continue; }
+ 935 |             int bestH = h[i][j], bestK = -1;
+ 936 |             for (int k = 0; k < 4; k++) {
+ 937 |                 int ni = i + dr[k], nj = j + dc[k];
+ 938 |                 if (ni >= 0 && ni < R && nj >= 0 && nj < C &&
+ 939 |                     cellType[ni][nj] != 2 && h[ni][nj] < bestH) {
+ 940 |                     bestH = h[ni][nj];
+ 941 |                     bestK = k;
+ 942 |                 }
+ 943 |             }
+ 944 |             if (bestK == -1) flowMap[i][j] = 'o';
+ 945 |             else {
+ 946 |                 nextR[i][j] = i + dr[bestK];
+ 947 |                 nextC[i][j] = j + dc[bestK];
+ 948 |                 flowMap[i][j] = dArrow[bestK];
+ 949 |             }
+ 950 |         }
+ 951 |     }
+ 952 | }
+ 953 | 
+ 954 | // Recursively finds the sink for cell (r, c) using memoization arrays.
+ 955 | // Inputs: r, c, nextR, nextC. Outputs: memoR/memoC, sink (sr, sc), calls count.
+ 956 | void findSinkMemo(int r, int c, const int nextR[][MAX_C], const int nextC[][MAX_C],
+ 957 |                   int memoR[][MAX_C], int memoC[][MAX_C],
+ 958 |                   int &sr, int &sc, long long &calls) {
+ 959 |     calls++;
+ 960 |     if (memoR[r][c] != -1) {
+ 961 |         sr = memoR[r][c];
+ 962 |         sc = memoC[r][c];
+ 963 |         return;
+ 964 |     }
+ 965 |     if (nextR[r][c] == -1) {
+ 966 |         sr = r;
+ 967 |         sc = c;
+ 968 |     } else {
+ 969 |         findSinkMemo(nextR[r][c], nextC[r][c], nextR, nextC,
+ 970 |                      memoR, memoC, sr, sc, calls);
+ 971 |     }
+ 972 |     memoR[r][c] = sr;
+ 973 |     memoC[r][c] = sc;
+ 974 | }
+ 975 | 
+ 976 | // Recursively finds the sink for cell (r, c) without memoization.
+ 977 | // Inputs: r, c, nextR, nextC. Outputs: sink (sr, sc) and calls count.
+ 978 | void findSinkNoMemo(int r, int c, const int nextR[][MAX_C], const int nextC[][MAX_C],
+ 979 |                     int &sr, int &sc, long long &calls) {
+ 980 |     calls++;
+ 981 |     if (nextR[r][c] == -1) {
+ 982 |         sr = r;
+ 983 |         sc = c;
+ 984 |         return;
+ 985 |     }
+ 986 |     findSinkNoMemo(nextR[r][c], nextC[r][c], nextR, nextC, sr, sc, calls);
+ 987 | }
+ 988 | 
+ 989 | // Sorts basin sinks by height ascending, then row ascending, then col ascending.
+ 990 | // Inputs: numBasins. Input/Outputs: bSinkR, bSinkC, bSinkH, bIsWell sorted.
+ 991 | void sortSinks(int numBasins, int bSinkR[], int bSinkC[],
+ 992 |                int bSinkH[], int bIsWell[]) {
+ 993 |     for (int i = 0; i < numBasins - 1; i++) {
+ 994 |         int best = i;
+ 995 |         for (int j = i + 1; j < numBasins; j++) {
+ 996 |             bool less = (bSinkH[j] < bSinkH[best]) ||
+ 997 |                         (bSinkH[j] == bSinkH[best] && bSinkR[j] < bSinkR[best]) ||
+ 998 |                         (bSinkH[j] == bSinkH[best] && bSinkR[j] == bSinkR[best] &&
+ 999 |                          bSinkC[j] < bSinkC[best]);
+1000 |             if (less) best = j;
+1001 |         }
+1002 |         int tr = bSinkR[i]; bSinkR[i] = bSinkR[best]; bSinkR[best] = tr;
+1003 |         int tc = bSinkC[i]; bSinkC[i] = bSinkC[best]; bSinkC[best] = tc;
+1004 |         int th = bSinkH[i]; bSinkH[i] = bSinkH[best]; bSinkH[best] = th;
+1005 |         int tw = bIsWell[i]; bIsWell[i] = bIsWell[best]; bIsWell[best] = tw;
+1006 |     }
+1007 | }
+1008 | 
+1009 | // Computes flow, runs memo & non-memo sink recursion, names basins, sums water.
+1010 | // Inputs: R, C, dirCode, h, cellType, rain. Outputs: maps, basin table, call counts.
+1011 | void buildBasins(int R, int C, int dirCode, const int h[][MAX_C],
+1012 |                  const int cellType[][MAX_C], const int rain[][MAX_C],
+1013 |                  char flowMap[][MAX_C], char basinMap[][MAX_C], int &numBasins,
+1014 |                  char bName[], int bSinkR[], int bSinkC[], int bSinkH[],
+1015 |                  int bIsWell[], int bCells[], long long bWater[],
+1016 |                  long long &callsMemo, long long &callsNoMemo) {
+1017 |     int nextR[MAX_R][MAX_C], nextC[MAX_R][MAX_C], memoR[MAX_R][MAX_C], memoC[MAX_R][MAX_C];
+1018 |     int sinkIdx[MAX_R][MAX_C];
+1019 |     computeFlowMap(R, C, dirCode, h, cellType, nextR, nextC, flowMap);
+1020 |     numBasins = 0;
+1021 |     for (int i = 0; i < R; i++) {
+1022 |         for (int j = 0; j < C; j++) {
+1023 |             memoR[i][j] = memoC[i][j] = sinkIdx[i][j] = -1;
+1024 |             if (cellType[i][j] != 2 && nextR[i][j] == -1) {
+1025 |                 bSinkR[numBasins] = i; bSinkC[numBasins] = j;
+1026 |                 bSinkH[numBasins] = h[i][j];
+1027 |                 bIsWell[numBasins] = (cellType[i][j] == 1) ? 1 : 0;
+1028 |                 numBasins++;
+1029 |             }
+1030 |         }
+1031 |     }
+1032 |     sortSinks(numBasins, bSinkR, bSinkC, bSinkH, bIsWell);
+1033 |     for (int b = 0; b < numBasins; b++) {
+1034 |         bName[b] = (b < 26) ? (char)('A' + b) : (char)('a' + (b - 26));
+1035 |         bCells[b] = 0; bWater[b] = 0;
+1036 |         sinkIdx[bSinkR[b]][bSinkC[b]] = b;
+1037 |     }
+1038 |     callsMemo = callsNoMemo = 0;
+1039 |     for (int i = 0; i < R; i++) {
+1040 |         for (int j = 0; j < C; j++) {
+1041 |             if (cellType[i][j] == 2) { basinMap[i][j] = '#'; continue; }
+1042 |             int sr = 0, sc = 0, sr2 = 0, sc2 = 0;
+1043 |             findSinkMemo(i, j, nextR, nextC, memoR, memoC, sr, sc, callsMemo);
+1044 |             findSinkNoMemo(i, j, nextR, nextC, sr2, sc2, callsNoMemo);
+1045 |             int b = sinkIdx[sr][sc];
+1046 |             basinMap[i][j] = bName[b];
+1047 |             bCells[b]++;
+1048 |             bWater[b] += (long long)rain[i][j] * 200LL;
+1049 |         }
+1050 |     }
+1051 | }
+1052 | 
+1053 | // Computes the Part 4 signature from heights, basin letters, basins, and calls.
+1054 | // Inputs: map dimensions, heights, basinMap, basin table, call counts.
+1055 | long long computeSigP4(int R, int C, const int h[][MAX_C],
+1056 |                        const char basinMap[][MAX_C], int numBasins,
+1057 |                        const int bSinkR[], const int bSinkC[],
+1058 |                        const int bCells[], const long long bWater[],
+1059 |                        long long callsMemo, long long callsNoMemo) {
+1060 |     long long sig = 0;
+1061 |     for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) addSig(sig, h[i][j]);
+1062 |     for (int i = 0; i < R; i++) for (int j = 0; j < C; j++) addSig(sig, (int)basinMap[i][j]);
+1063 |     for (int b = 0; b < numBasins; b++) {
+1064 |         addSig(sig, bSinkR[b]); addSig(sig, bSinkC[b]);
+1065 |         addSig(sig, bCells[b]); addSig(sig, bWater[b]);
+1066 |     }
+1067 |     addSig(sig, callsMemo);
+1068 |     addSig(sig, callsNoMemo);
+1069 |     return sig;
+1070 | }
+1071 | 
+1072 | // Prints the height map (optionally), flow map, and basin map.
+1073 | // Inputs: R, C, h[][], flowMap[][], basinMap[][], showHeights flag.
+1074 | void printHeightAndFlow(int R, int C, const int h[][MAX_C],
+1075 |                         const char flowMap[][MAX_C], const char basinMap[][MAX_C],
+1076 |                         bool showHeights) {
+1077 |     if (showHeights) {
+1078 |         cout << "=== PART 4: MAP THE VALLEY ===\nHeight map:\n";
+1079 |         for (int i = 0; i < R; i++) {
+1080 |             for (int j = 0; j < C; j++) cout << setw(4) << h[i][j];
+1081 |             cout << "\n";
+1082 |         }
+1083 |     }
+1084 |     cout << "Flow map:\n";
+1085 |     for (int i = 0; i < R; i++) {
+1086 |         for (int j = 0; j < C; j++) cout << flowMap[i][j] << " ";
+1087 |         cout << "\n";
+1088 |     }
+1089 |     cout << "Basin map:\n";
+1090 |     for (int i = 0; i < R; i++) {
+1091 |         for (int j = 0; j < C; j++) cout << basinMap[i][j] << " ";
+1092 |         cout << "\n";
+1093 |     }
+1094 | }
+1095 | 
+1096 | // Prints the basin table, recursive call counts, and optional P4 signature.
+1097 | // Inputs: basin arrays, call counts, showSig flag, sigP4.
+1098 | void printBasinSummary(int numBasins, const char bName[], const int bSinkR[],
+1099 |                        const int bSinkC[], const int bSinkH[], const int bIsWell[],
+1100 |                        const int bCells[], const long long bWater[],
+1101 |                        long long callsMemo, long long callsNoMemo,
+1102 |                        bool showSig, long long sigP4) {
+1103 |     cout << "Basin table:\n";
+1104 |     cout << "Basin  Sink(r,c)  Height  Kind     Cells     Water(L)\n";
+1105 |     for (int b = 0; b < numBasins; b++) {
+1106 |         cout << "  " << bName[b] << "    (" << setw(2) << bSinkR[b] << ","
+1107 |              << setw(2) << bSinkC[b] << ")   " << setw(6) << bSinkH[b] << "  "
+1108 |              << left << setw(7) << (bIsWell[b] ? "WELL" : "NATURAL") << right
+1109 |              << "  " << setw(5) << bCells[b] << "  " << setw(11) << bWater[b]
+1110 |              << "\n";
+1111 |     }
+1112 |     cout << "Calls: with memory = " << callsMemo
+1113 |          << ", without memory = " << callsNoMemo << "\n";
+1114 |     if (showSig) cout << "P4 SIGNATURE = " << sigP4 << "\n";
+1115 | }
+1116 | 
+1117 | // Runs Part 4 valley generation and basin analysis, prints if show, returns P4 sig.
+1118 | // Inputs: id and show flag. Output: returns P4 signature.
+1119 | long long runPart4(int id, bool show) {
+1120 |     int params[13], h[MAX_R][MAX_C], cellType[MAX_R][MAX_C], rain[MAX_R][MAX_C];
+1121 |     char flowMap[MAX_R][MAX_C], basinMap[MAX_R][MAX_C], bName[MAX_BASINS];
+1122 |     int bSinkR[MAX_BASINS], bSinkC[MAX_BASINS], bSinkH[MAX_BASINS];
+1123 |     int bIsWell[MAX_BASINS], bCells[MAX_BASINS], numBasins = 0;
+1124 |     long long bWater[MAX_BASINS], cMemo = 0, cNoMemo = 0;
+1125 |     computeParams(id, params);
+1126 |     int R = params[5], C = params[6];
+1127 |     generateValleyMap(id, R, C, params[7], params[9], params[10], h, cellType, rain);
+1128 |     buildBasins(R, C, params[8], h, cellType, rain, flowMap, basinMap, numBasins,
+1129 |                 bName, bSinkR, bSinkC, bSinkH, bIsWell, bCells, bWater, cMemo, cNoMemo);
+1130 |     long long sig = computeSigP4(R, C, h, basinMap, numBasins, bSinkR, bSinkC,
+1131 |                                  bCells, bWater, cMemo, cNoMemo);
+1132 |     if (show) {
+1133 |         printHeightAndFlow(R, C, h, flowMap, basinMap, true);
+1134 |         printBasinSummary(numBasins, bName, bSinkR, bSinkC, bSinkH, bIsWell,
+1135 |                           bCells, bWater, cMemo, cNoMemo, true, sig);
+1136 |     }
+1137 |     return sig;
+1138 | }
+1139 | 
+1140 | // ==================== Part 5: Connect the Reservoirs ====================
+1141 | 
+1142 | // Builds the reservoir adjacency matrix A and sorted pipe list using Part 5 RNG.
+1143 | // Inputs: id, NR. Outputs: A[][], numPipes, pipeU[], pipeV[].
+1144 | void generatePipes(int id, int NR, int A[][MAX_NR], int &numPipes,
+1145 |                    int pipeU[], int pipeV[]) {
+1146 |     long long st = 0;
+1147 |     startPart(st, id, 5);
+1148 |     for (int i = 0; i < NR; i++) for (int j = 0; j < NR; j++) A[i][j] = 0;
+1149 |     for (int u = 0; u < NR; u++) {
+1150 |         for (int v = u + 1; v < NR; v++) {
+1151 |             if (rnd(st, 1, 100) <= 40) A[u][v] = A[v][u] = 1;
+1152 |         }
+1153 |     }
+1154 |     for (int v = 1; v < NR; v++) {
+1155 |         bool hasPrev = false;
+1156 |         for (int u = 0; u < v; u++) if (A[u][v] == 1) hasPrev = true;
+1157 |         if (!hasPrev) A[v - 1][v] = A[v][v - 1] = 1;
+1158 |     }
+1159 |     numPipes = 0;
+1160 |     for (int u = 0; u < NR; u++) {
+1161 |         for (int v = u + 1; v < NR; v++) {
+1162 |             if (A[u][v] == 1) { pipeU[numPipes] = u; pipeV[numPipes++] = v; }
+1163 |         }
+1164 |     }
+1165 | }
+1166 | 
+1167 | // Multiplies two NR x NR matrices X and Y into Z, applying modulo if modVal > 0.
+1168 | // Inputs: NR, X, Y, modVal. Output: product matrix Z.
+1169 | void matMulMod(int NR, const long long X[][MAX_NR], const long long Y[][MAX_NR],
+1170 |                long long Z[][MAX_NR], long long modVal) {
+1171 |     long long tmp[MAX_NR][MAX_NR];
+1172 |     for (int i = 0; i < NR; i++) {
+1173 |         for (int j = 0; j < NR; j++) {
+1174 |             long long sum = 0;
+1175 |             for (int t = 0; t < NR; t++) {
+1176 |                 long long prod = X[i][t] * Y[t][j];
+1177 |                 if (modVal > 0) sum = (sum + (prod % modVal)) % modVal;
+1178 |                 else sum += prod;
+1179 |             }
+1180 |             tmp[i][j] = sum;
+1181 |         }
+1182 |     }
+1183 |     for (int i = 0; i < NR; i++) for (int j = 0; j < NR; j++) Z[i][j] = tmp[i][j];
+1184 | }
+1185 | 
+1186 | // Recursively computes A^k mod WALK_MOD by repeated squaring and counts mults.
+1187 | // Inputs: NR, matrix A, exponent k. Outputs: res = A^k mod WALK_MOD, mults count.
+1188 | void powerMatrixRec(int NR, const long long A[][MAX_NR], int k,
+1189 |                     long long res[][MAX_NR], int &mults) {
+1190 |     if (k == 1) {
+1191 |         for (int i = 0; i < NR; i++) {
+1192 |             for (int j = 0; j < NR; j++) res[i][j] = A[i][j] % WALK_MOD;
+1193 |         }
+1194 |         return;
+1195 |     }
+1196 |     long long H[MAX_NR][MAX_NR];
+1197 |     powerMatrixRec(NR, A, k / 2, H, mults);
+1198 |     matMulMod(NR, H, H, res, WALK_MOD);
+1199 |     mults++;
+1200 |     if (k % 2 == 1) {
+1201 |         matMulMod(NR, res, A, res, WALK_MOD);
+1202 |         mults++;
+1203 |     }
+1204 | }
+1205 | 
+1206 | // Recursively computes determinant of an s x s matrix expanding row 0 completely.
+1207 | // Inputs: size s, matrix m. Outputs: returns determinant and increments calls.
+1208 | long long detRec(int s, const long long m[][MAX_NR], long long &calls) {
+1209 |     calls++;
+1210 |     if (s == 1) return m[0][0];
+1211 |     long long total = 0, sign = 1, sub[MAX_NR][MAX_NR];
+1212 |     for (int col = 0; col < s; col++) {
+1213 |         for (int i = 1; i < s; i++) {
+1214 |             int sc = 0;
+1215 |             for (int j = 0; j < s; j++) {
+1216 |                 if (j != col) sub[i - 1][sc++] = m[i][j];
+1217 |             }
+1218 |         }
+1219 |         total += sign * m[0][col] * detRec(s - 1, sub, calls);
+1220 |         sign = -sign;
+1221 |     }
+1222 |     return total;
+1223 | }
+1224 | 
+1225 | // Recursively visits all reservoirs reachable from u in adjacency matrix adj.
+1226 | // Inputs: current node u, NR, adj[][]. Input/Output: vis[] marked with 1s.
+1227 | void visitResRec(int u, int NR, const int adj[][MAX_NR], int vis[]) {
+1228 |     vis[u] = 1;
+1229 |     for (int v = 0; v < NR; v++) {
+1230 |         if (adj[u][v] == 1 && !vis[v]) visitResRec(v, NR, adj, vis);
+1231 |     }
+1232 | }
+1233 | 
+1234 | // Recursively enumerates all combinations of NR-1 pipes and tests connectivity.
+1235 | // Inputs: idx, picked, NR, numPipes, pipeU/V, adj. Outputs: groups, plans counts.
+1236 | void countPlansRec(int idx, int picked, int NR, int numPipes,
+1237 |                    const int pipeU[], const int pipeV[], int adj[][MAX_NR],
+1238 |                    long long &groups, long long &plans) {
+1239 |     if (picked == NR - 1) {
+1240 |         groups++;
+1241 |         int vis[MAX_NR];
+1242 |         for (int i = 0; i < NR; i++) vis[i] = 0;
+1243 |         visitResRec(0, NR, adj, vis);
+1244 |         bool allVis = true;
+1245 |         for (int i = 0; i < NR; i++) if (!vis[i]) allVis = false;
+1246 |         if (allVis) plans++;
+1247 |         return;
+1248 |     }
+1249 |     if (idx == numPipes || picked + (numPipes - idx) < NR - 1) return;
+1250 |     int u = pipeU[idx], v = pipeV[idx];
+1251 |     adj[u][v] = adj[v][u] = 1;
+1252 |     countPlansRec(idx + 1, picked + 1, NR, numPipes, pipeU, pipeV, adj, groups, plans);
+1253 |     adj[u][v] = adj[v][u] = 0;
+1254 |     countPlansRec(idx + 1, picked, NR, numPipes, pipeU, pipeV, adj, groups, plans);
+1255 | }
+1256 | 
+1257 | // Builds the Laplacian minor and computes spanning-tree pipe plans via Kirchhoff.
+1258 | // Inputs: NR, adjacency matrix A[][]. Outputs: returns plans and sets detCalls.
+1259 | long long computeKirchhoffPlans(int NR, const int A[][MAX_NR], long long &detCalls) {
+1260 |     detCalls = 0;
+1261 |     if (NR <= 1) return 1;
+1262 |     long long L[MAX_NR][MAX_NR];
+1263 |     for (int i = 0; i < NR - 1; i++) {
+1264 |         int deg = 0;
+1265 |         for (int j = 0; j < NR; j++) deg += A[i][j];
+1266 |         for (int j = 0; j < NR - 1; j++) {
+1267 |             L[i][j] = (i == j) ? deg : ((A[i][j] == 1) ? -1 : 0);
+1268 |         }
+1269 |     }
+1270 |     return detRec(NR - 1, L, detCalls);
+1271 | }
+1272 | 
+1273 | // Prints Part 5 pipe list, matrix A, diagonal of A^2, W, mults, plans, and P5 sig.
+1274 | // Inputs: all Part 5 results and sigP5. Output: formatted Part 5 output to cout.
+1275 | void printPart5(int NR, int numPipes, const int pipeU[], const int pipeV[],
+1276 |                 const int A[][MAX_NR], const long long a2Diag[],
+1277 |                 const long long W[][MAX_NR], int mults1, int mults2,
+1278 |                 long long plansDet, long long detCalls, long long groupsChecked,
+1279 |                 long long plansGroup, long long sigP5) {
+1280 |     cout << "=== PART 5: CONNECT THE RESERVOIRS ===\nPipes (" << numPipes << "):";
+1281 |     for (int i = 0; i < numPipes; i++) {
+1282 |         cout << " " << (char)('A' + pipeU[i]) << (char)('A' + pipeV[i]);
+1283 |     }
+1284 |     cout << "\nMatrix A:\n";
+1285 |     for (int i = 0; i < NR; i++) {
+1286 |         for (int j = 0; j < NR; j++) cout << A[i][j] << " ";
+1287 |         cout << "\n";
+1288 |     }
+1289 |     cout << "Diagonal of A^2 (and pipe count at each reservoir):\n";
+1290 |     for (int i = 0; i < NR; i++) {
+1291 |         int deg = 0;
+1292 |         for (int j = 0; j < NR; j++) deg += A[i][j];
+1293 |         cout << "  " << (char)('A' + i) << ": A^2=" << a2Diag[i]
+1294 |              << ", pipes=" << deg << "\n";
+1295 |     }
+1296 |     cout << "Matrix W = A^K mod " << WALK_MOD << ":\n";
+1297 |     for (int i = 0; i < NR; i++) {
+1298 |         for (int j = 0; j < NR; j++) cout << setw(8) << W[i][j];
+1299 |         cout << "\n";
+1300 |     }
+1301 |     cout << "Multiplications: Method 1 = " << mults1 << ", Method 2 = " << mults2 << "\n";
+1302 |     cout << "Pipe plans: Kirchhoff = " << plansDet << " (det calls = " << detCalls
+1303 |          << "), Groups = " << plansGroup << " (checked = " << groupsChecked << ")\n";
+1304 |     cout << "P5 SIGNATURE = " << sigP5 << "\n";
+1305 | }
+1306 | 
+1307 | // Runs Part 5 pipe network, walks, spanning-tree plans, prints if show, returns P5.
+1308 | // Inputs: id and show flag. Output: returns P5 signature.
+1309 | long long runPart5(int id, bool show) {
+1310 |     int params[13], A[MAX_NR][MAX_NR], adj[MAX_NR][MAX_NR];
+1311 |     int pipeU[MAX_PIPES], pipeV[MAX_PIPES], numPipes = 0, m1 = 0, m2 = 0;
+1312 |     long long All[MAX_NR][MAX_NR], A2[MAX_NR][MAX_NR], W1[MAX_NR][MAX_NR], W2[MAX_NR][MAX_NR];
+1313 |     long long a2Diag[MAX_NR], detCalls = 0, groups = 0, plansG = 0, sig = 0;
+1314 |     computeParams(id, params);
+1315 |     int NR = params[11], K = params[12];
+1316 |     generatePipes(id, NR, A, numPipes, pipeU, pipeV);
+1317 |     for (int i = 0; i < NR; i++) {
+1318 |         for (int j = 0; j < NR; j++) { All[i][j] = W1[i][j] = A[i][j]; adj[i][j] = 0; }
+1319 |     }
+1320 |     matMulMod(NR, All, All, A2, 0);
+1321 |     for (int i = 0; i < NR; i++) a2Diag[i] = A2[i][i];
+1322 |     for (int t = 1; t < K; t++) { matMulMod(NR, W1, All, W1, WALK_MOD); m1++; }
+1323 |     powerMatrixRec(NR, All, K, W2, m2);
+1324 |     long long plansD = computeKirchhoffPlans(NR, A, detCalls);
+1325 |     countPlansRec(0, 0, NR, numPipes, pipeU, pipeV, adj, groups, plansG);
+1326 |     addSig(sig, NR); addSig(sig, numPipes);
+1327 |     for (int i = 0; i < numPipes; i++) { addSig(sig, pipeU[i]); addSig(sig, pipeV[i]); }
+1328 |     for (int i = 0; i < NR; i++) for (int j = 0; j < NR; j++) addSig(sig, W2[i][j]);
+1329 |     addSig(sig, m1); addSig(sig, m2);
+1330 |     addSig(sig, plansD); addSig(sig, detCalls);
+1331 |     addSig(sig, groups); addSig(sig, plansG);
+1332 |     if (show) {
+1333 |         printPart5(NR, numPipes, pipeU, pipeV, A, a2Diag, W2, m1, m2,
+1334 |                    plansD, detCalls, groups, plansG, sig);
+1335 |     }
+1336 |     return sig;
+1337 | }
+1338 | 
+1339 | // ==================== Part 6: Control Room, SMS & Supply ====================
+1340 | 
+1341 | // Appends the decimal representation of a positive integer to a char buffer.
+1342 | // Inputs: num (> 0). Input/Outputs: buf[] and current index pos updated.
+1343 | void appendDigits(char buf[], int &pos, int num) {
+1344 |     char rev[12];
+1345 |     int n = 0;
+1346 |     while (num > 0) { rev[n++] = (char)('0' + (num % 10)); num /= 10; }
+1347 |     for (int i = n - 1; i >= 0; i--) buf[pos++] = rev[i];
+1348 | }
+1349 | 
+1350 | // Encodes the basin map into the KAREZ SMS RLE report and computes length/hash.
+1351 | // Inputs: R, C, id, basinMap. Outputs: report, repLen, smsNeeded, repHash.
+1352 | void encodeRLE(int R, int C, int id, const char basinMap[][MAX_C], char report[],
+1353 |                int &repLen, int &smsNeeded, long long &repHash) {
+1354 |     int pos = 0, div = 100000;
+1355 |     const char prefix[6] = "KAREZ";
+1356 |     for (int i = 0; i < 5; i++) report[pos++] = prefix[i];
+1357 |     for (int d = 0; d < 6; d++) {
+1358 |         report[pos++] = (char)('0' + (id / div) % 10);
+1359 |         div /= 10;
+1360 |     }
+1361 |     report[pos++] = ':';
+1362 |     for (int i = 0; i < R; i++) {
+1363 |         if (i > 0) report[pos++] = '/';
+1364 |         int j = 0;
+1365 |         while (j < C) {
+1366 |             char ch = basinMap[i][j];
+1367 |             int run = 1;
+1368 |             while (j + run < C && basinMap[i][j + run] == ch) run++;
+1369 |             if (run > 1) appendDigits(report, pos, run);
+1370 |             report[pos++] = ch;
+1371 |             j += run;
+1372 |         }
+1373 |     }
+1374 |     report[pos] = '\0';
+1375 |     repLen = pos;
+1376 |     smsNeeded = (repLen + 159) / 160;
+1377 |     repHash = 0;
+1378 |     for (int i = 0; i < repLen; i++) {
+1379 |         repHash = (repHash * 131LL + (int)report[i]) % SIG_MOD;
+1380 |     }
+1381 | }
+1382 | 
+1383 | // Decodes the KAREZ SMS report back to a 2-D grid and verifies exact equality.
+1384 | // Inputs: R, C, report[], original basinMap[][]. Output: true if round trip OK.
+1385 | bool decodeAndVerifyRLE(int R, int C, const char report[],
+1386 |                         const char basinMap[][MAX_C]) {
+1387 |     int p = 0;
+1388 |     while (report[p] != '\0' && report[p] != ':') p++;
+1389 |     if (report[p] != ':') return false;
+1390 |     p++;
+1391 |     char dec[MAX_R][MAX_C];
+1392 |     int r = 0, c = 0;
+1393 |     while (report[p] != '\0') {
+1394 |         if (report[p] == '/') {
+1395 |             if (c != C || r + 1 >= R) return false;
+1396 |             r++; c = 0; p++;
+1397 |             continue;
+1398 |         }
+1399 |         int run = 0;
+1400 |         while (report[p] >= '0' && report[p] <= '9') {
+1401 |             run = run * 10 + (report[p] - '0'); p++;
+1402 |         }
+1403 |         if (run == 0) run = 1;
+1404 |         if (report[p] == '\0' || report[p] == '/') return false;
+1405 |         char ch = report[p++];
+1406 |         for (int k = 0; k < run; k++) {
+1407 |             if (c >= C) return false;
+1408 |             dec[r][c++] = ch;
+1409 |         }
+1410 |     }
+1411 |     if (r != R - 1 || c != C) return false;
+1412 |     for (int i = 0; i < R; i++) {
+1413 |         for (int j = 0; j < C; j++) if (dec[i][j] != basinMap[i][j]) return false;
+1414 |     }
+1415 |     return true;
+1416 | }
+1417 | 
+1418 | // Distributes each basin's rain water to the mohallas located inside it.
+1419 | // Inputs: N, R, C, mohalla locations/demands, basinMap, basin names & waters.
+1420 | // Outputs: mBasin[], mRecv[], totDeliv, cutOffCnt, waterLeft.
+1421 | void computeBasinSupply(int N, int R, int C, const int mLR[], const int mLC[],
+1422 |                         const long long mDem[], const char basinMap[][MAX_C],
+1423 |                         int numBasins, const char bName[],
+1424 |                         const long long bWater[], char mBasin[],
+1425 |                         long long mRecv[], long long &totDeliv,
+1426 |                         int &cutOffCnt, long long &waterLeft) {
+1427 |     cutOffCnt = 0;
+1428 |     for (int i = 0; i < N; i++) {
+1429 |         mBasin[i] = basinMap[(mLR[i] * R) / 100][(mLC[i] * C) / 100];
+1430 |         mRecv[i] = 0;
+1431 |         if (mBasin[i] == '#') cutOffCnt++;
+1432 |     }
+1433 |     totDeliv = waterLeft = 0;
+1434 |     for (int b = 0; b < numBasins; b++) {
+1435 |         int idxs[MAX_N], cnt = 0;
+1436 |         long long sumD = 0;
+1437 |         for (int i = 0; i < N; i++) {
+1438 |             if (mBasin[i] == bName[b]) { idxs[cnt++] = i; sumD += mDem[i]; }
+1439 |         }
+1440 |         if (cnt == 0) {
+1441 |             waterLeft += bWater[b];
+1442 |         } else if (sumD <= bWater[b]) {
+1443 |             for (int k = 0; k < cnt; k++) mRecv[idxs[k]] = mDem[idxs[k]];
+1444 |             totDeliv += sumD;
+1445 |             waterLeft += (bWater[b] - sumD);
+1446 |         } else {
+1447 |             applyLargestRemainder(cnt, bWater[b], idxs, mDem, mRecv);
+1448 |             totDeliv += bWater[b];
+1449 |         }
+1450 |     }
+1451 | }
+1452 | 
+1453 | // Computes the Part 6 signature from SMS stats and basin supply results.
+1454 | // Inputs: N, SMS stats, mBasin[], mRecv[], totDeliv, waterLeft. Output: P6 sig.
+1455 | long long computeSigP6(int N, int repLen, int smsNeeded, long long repHash,
+1456 |                        const char mBasin[], const long long mRecv[],
+1457 |                        long long totDeliv, long long waterLeft) {
+1458 |     long long sig = 0;
+1459 |     addSig(sig, repLen);
+1460 |     addSig(sig, smsNeeded);
+1461 |     addSig(sig, repHash);
+1462 |     for (int i = 0; i < N; i++) {
+1463 |         addSig(sig, (int)mBasin[i]);
+1464 |         addSig(sig, mRecv[i]);
+1465 |     }
+1466 |     addSig(sig, totDeliv);
+1467 |     addSig(sig, waterLeft);
+1468 |     return sig;
+1469 | }
+1470 | 
+1471 | // Prints Part 6 SMS report details, basin supply table, totals, and P6 sig.
+1472 | // Inputs: N, mohalla data, SMS report stats, supply results, sigP6.
+1473 | void printPart6(int N, const char mCode[][7], const long long mDem[],
+1474 |                 const char report[], int repLen, int smsNeeded, long long repHash,
+1475 |                 bool roundTripOk, const char mBasin[], const long long mRecv[],
+1476 |                 long long totDeliv, int cutOffCnt, long long waterLeft,
+1477 |                 long long sigP6) {
+1478 |     cout << "=== PART 6: SMS REPORT AND BASIN SUPPLY ===\n";
+1479 |     cout << "SMS Report: " << report << "\n";
+1480 |     cout << "Length = " << repLen << ", SMS needed = " << smsNeeded
+1481 |          << ", Hash = " << repHash << "\n";
+1482 |     cout << "ROUND TRIP: " << (roundTripOk ? "OK" : "FAILED") << "\n";
+1483 |     cout << setw(3) << "#" << "  " << setw(6) << "Code" << "  "
+1484 |          << setw(7) << "Basin" << "  " << setw(10) << "Demand" << "  "
+1485 |          << setw(10) << "Received" << "  " << setw(4) << "Pct\n";
+1486 |     for (int i = 0; i < N; i++) {
+1487 |         long long pct = (mRecv[i] * 100LL) / mDem[i];
+1488 |         cout << setw(3) << (i + 1) << "  " << setw(6) << mCode[i] << "  ";
+1489 |         if (mBasin[i] == '#') cout << setw(7) << "CUT OFF";
+1490 |         else cout << setw(7) << mBasin[i];
+1491 |         cout << "  " << setw(10) << mDem[i] << "  " << setw(10) << mRecv[i]
+1492 |              << "  " << setw(3) << pct << "%\n";
+1493 |     }
+1494 |     cout << "Totals: delivered = " << totDeliv << " litres, cut off = "
+1495 |          << cutOffCnt << ", water left = " << waterLeft << " litres\n";
+1496 |     cout << "P6 SIGNATURE = " << sigP6 << "\n";
+1497 | }
+1498 | 
+1499 | // Runs Part 6 SMS report and basin supply, prints if show, returns P6 signature.
+1500 | // Inputs: id and show flag. Output: returns P6 signature.
+1501 | long long runPart6(int id, bool show) {
+1502 |     int params[13], mSize[MAX_N], mLR[MAX_N], mLC[MAX_N];
+1503 |     int h[MAX_R][MAX_C], cellType[MAX_R][MAX_C], rain[MAX_R][MAX_C];
+1504 |     int bSinkR[MAX_BASINS], bSinkC[MAX_BASINS], bSinkH[MAX_BASINS];
+1505 |     int bIsWell[MAX_BASINS], bCells[MAX_BASINS], numBasins = 0;
+1506 |     int repLen = 0, smsNeeded = 0, cutOffCnt = 0;
+1507 |     char mType[MAX_N], mCode[MAX_N][7], mBasin[MAX_N], bName[MAX_BASINS];
+1508 |     char flowMap[MAX_R][MAX_C], basinMap[MAX_R][MAX_C], report[MAX_REPORT];
+1509 |     long long mDem[MAX_N], mRecv[MAX_N], bWater[MAX_BASINS];
+1510 |     long long totalD = 0, cMemo = 0, cNoMemo = 0, repHash = 0, totDeliv = 0, wLeft = 0;
+1511 |     computeParams(id, params);
+1512 |     int N = params[0], R = params[5], C = params[6];
+1513 |     generateMohallas(id, N, mType, mSize, mCode, mLR, mLC, mDem, totalD);
+1514 |     generateValleyMap(id, R, C, params[7], params[9], params[10], h, cellType, rain);
+1515 |     buildBasins(R, C, params[8], h, cellType, rain, flowMap, basinMap, numBasins,
+1516 |                 bName, bSinkR, bSinkC, bSinkH, bIsWell, bCells, bWater, cMemo, cNoMemo);
+1517 |     encodeRLE(R, C, id, basinMap, report, repLen, smsNeeded, repHash);
+1518 |     bool rtOk = decodeAndVerifyRLE(R, C, report, basinMap);
+1519 |     computeBasinSupply(N, R, C, mLR, mLC, mDem, basinMap, numBasins, bName, bWater,
+1520 |                        mBasin, mRecv, totDeliv, cutOffCnt, wLeft);
+1521 |     long long sig = computeSigP6(N, repLen, smsNeeded, repHash, mBasin, mRecv, totDeliv, wLeft);
+1522 |     if (show) {
+1523 |         printPart6(N, mCode, mDem, report, repLen, smsNeeded, repHash, rtOk,
+1524 |                    mBasin, mRecv, totDeliv, cutOffCnt, wLeft, sig);
+1525 |     }
+1526 |     return sig;
+1527 | }
+1528 | 
+1529 | // Searches for a mohalla by code (case-insensitive) via binary search on sorted codes.
+1530 | // Inputs: active ID and query string. Output: prints match details or NOT FOUND.
+1531 | void runFindCommand(int id, const char query[]) {
+1532 |     int params[13], mSize[MAX_N], mLR[MAX_N], mLC[MAX_N], order[MAX_N];
+1533 |     char mType[MAX_N], mCode[MAX_N][7], key[MAX_LINE];
+1534 |     long long mDem[MAX_N], totalD = 0;
+1535 |     computeParams(id, params);
+1536 |     int N = params[0];
+1537 |     generateMohallas(id, N, mType, mSize, mCode, mLR, mLC, mDem, totalD);
+1538 |     strCopy(key, query);
+1539 |     strToUpper(key);
+1540 |     for (int i = 0; i < N; i++) order[i] = i;
+1541 |     for (int i = 0; i < N - 1; i++) {
+1542 |         int best = i;
+1543 |         for (int j = i + 1; j < N; j++) {
+1544 |             if (strCmp(mCode[order[j]], mCode[order[best]]) < 0) best = j;
+1545 |         }
+1546 |         int tmp = order[i]; order[i] = order[best]; order[best] = tmp;
+1547 |     }
+1548 |     int lo = 0, hi = N - 1, cmps = 0, found = -1;
+1549 |     while (lo <= hi) {
+1550 |         int mid = (lo + hi) / 2;
+1551 |         cmps++;
+1552 |         int c = strCmp(mCode[order[mid]], key);
+1553 |         if (c == 0) { found = order[mid]; break; }
+1554 |         else if (c < 0) lo = mid + 1;
+1555 |         else hi = mid - 1;
+1556 |     }
+1557 |     if (found != -1) {
+1558 |         cout << "FOUND: Mohalla " << (found + 1) << " (" << mCode[found]
+1559 |              << "), type " << mType[found] << ", size " << mSize[found]
+1560 |              << ", demand " << mDem[found] << ", location (" << mLR[found]
+1561 |              << ", " << mLC[found] << ") in " << cmps << " comparisons.\n";
+1562 |     } else {
+1563 |         cout << "NOT FOUND: " << key << " (" << cmps << " comparisons).\n";
+1564 |     }
+1565 | }
+1566 | 
+1567 | // Reads a custom r x c height map from cin and prints its flow and basin analysis.
+1568 | // Inputs: student's dirCode, rows r, cols c. Output: flow/basin maps and table.
+1569 | void handleTestMap(int dirCode, int r, int c) {
+1570 |     if (r < 1 || r > MAX_R || c < 1 || c > MAX_C) {
+1571 |         cout << "ERROR: bad number\n"; return;
+1572 |     }
+1573 |     int h[MAX_R][MAX_C], cellType[MAX_R][MAX_C], rain[MAX_R][MAX_C];
+1574 |     char line[MAX_LINE], words[MAX_WORDS][MAX_LINE];
+1575 |     for (int i = 0; i < r; i++) {
+1576 |         if (!cin.getline(line, MAX_LINE)) return;
+1577 |         cout << ">> " << line << "\n";
+1578 |         int wc = splitWords(line, words, MAX_WORDS);
+1579 |         if (wc < c) { cout << "ERROR: missing value\n"; return; }
+1580 |         for (int j = 0; j < c; j++) {
+1581 |             if (!textToSignedInt(words[j], h[i][j])) {
+1582 |                 cout << "ERROR: bad number\n"; return;
+1583 |             }
+1584 |             cellType[i][j] = rain[i][j] = 0;
+1585 |         }
+1586 |     }
+1587 |     char flowMap[MAX_R][MAX_C], basinMap[MAX_R][MAX_C], bName[MAX_BASINS];
+1588 |     int bSinkR[MAX_BASINS], bSinkC[MAX_BASINS], bSinkH[MAX_BASINS];
+1589 |     int bIsWell[MAX_BASINS], bCells[MAX_BASINS], numBasins = 0;
+1590 |     long long bWater[MAX_BASINS], cMemo = 0, cNoMemo = 0;
+1591 |     buildBasins(r, c, dirCode, h, cellType, rain, flowMap, basinMap, numBasins,
+1592 |                 bName, bSinkR, bSinkC, bSinkH, bIsWell, bCells, bWater, cMemo, cNoMemo);
+1593 |     printHeightAndFlow(r, c, h, flowMap, basinMap, false);
+1594 |     printBasinSummary(numBasins, bName, bSinkR, bSinkC, bSinkH, bIsWell,
+1595 |                       bCells, bWater, cMemo, cNoMemo, false, 0);
+1596 | }
+1597 | 
+1598 | // Reads a custom network of n reservoirs and m pipes and counts pipe plans.
+1599 | // Inputs: reservoir count n, pipe count m. Output: both methods' plan counts.
+1600 | void handleTestPipes(int n, int m) {
+1601 |     if (n < 1 || n > MAX_NR || m < 0 || m > MAX_PIPES) {
+1602 |         cout << "ERROR: bad number\n"; return;
+1603 |     }
+1604 |     int A[MAX_NR][MAX_NR], adj[MAX_NR][MAX_NR];
+1605 |     for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) A[i][j] = adj[i][j] = 0;
+1606 |     char line[MAX_LINE], words[MAX_WORDS][MAX_LINE];
+1607 |     for (int i = 0; i < m; i++) {
+1608 |         if (!cin.getline(line, MAX_LINE)) return;
+1609 |         cout << ">> " << line << "\n";
+1610 |         int wc = splitWords(line, words, MAX_WORDS);
+1611 |         if (wc < 2) { cout << "ERROR: missing value\n"; return; }
+1612 |         strToUpper(words[0]); strToUpper(words[1]);
+1613 |         int u = words[0][0] - 'A', v = words[1][0] - 'A';
+1614 |         if (u >= 0 && u < n && v >= 0 && v < n && u != v) A[u][v] = A[v][u] = 1;
+1615 |     }
+1616 |     int pipeU[MAX_PIPES], pipeV[MAX_PIPES], numPipes = 0;
+1617 |     for (int u = 0; u < n; u++) {
+1618 |         for (int v = u + 1; v < n; v++) {
+1619 |             if (A[u][v] == 1) { pipeU[numPipes] = u; pipeV[numPipes++] = v; }
+1620 |         }
+1621 |     }
+1622 |     long long detCalls = 0, groups = 0, plansG = 0;
+1623 |     long long plansD = computeKirchhoffPlans(n, A, detCalls);
+1624 |     countPlansRec(0, 0, n, numPipes, pipeU, pipeV, adj, groups, plansG);
+1625 |     cout << "TESTPIPES (" << n << " reservoirs, " << numPipes << " pipes): "
+1626 |          << "Kirchhoff = " << plansD << " (det calls = " << detCalls
+1627 |          << "), Groups = " << plansG << " (checked = " << groups << ")\n";
+1628 | }
+1629 | 
+1630 | // Runs Parts 0 to 6 (printing parts if showParts) and prints P0..P6 and FINAL.
+1631 | // Inputs: id and showParts flag. Output: prints signatures to cout.
+1632 | void runAllOrSign(int id, bool showParts) {
+1633 |     long long sig[7], finalSig = 0;
+1634 |     sig[0] = runPart0(id, showParts);
+1635 |     sig[1] = runPart1(id, showParts);
+1636 |     sig[2] = runPart2(id, showParts);
+1637 |     sig[3] = runPart3(id, showParts);
+1638 |     sig[4] = runPart4(id, showParts);
+1639 |     sig[5] = runPart5(id, showParts);
+1640 |     sig[6] = runPart6(id, showParts);
+1641 |     for (int i = 0; i < 7; i++) {
+1642 |         cout << "P" << i << " SIGNATURE = " << sig[i] << "\n";
+1643 |         addSig(finalSig, sig[i]);
+1644 |     }
+1645 |     cout << "FINAL = " << finalSig << "\n";
+1646 | }
+1647 | 
+1648 | // Maps an uppercase command keyword to an integer code for the control switch.
+1649 | // Inputs: uppercase C-string word. Output: command ID (1..15) or 0 if unknown.
+1650 | int getCommandCode(const char word[]) {
+1651 |     const char cmds[15][10] = {
+1652 |         "ID", "PARAMS", "PEOPLE", "SHARE", "TANKER",
+1653 |         "MAP", "PIPES", "REPORT", "FIND", "TESTMAP",
+1654 |         "TESTPIPES", "ALL", "SIGN", "HELP", "QUIT"
+1655 |     };
+1656 |     for (int i = 0; i < 15; i++) {
+1657 |         if (strCmp(word, cmds[i]) == 0) return i + 1;
+1658 |     }
+1659 |     return 0;
+1660 | }
+1661 | 
+1662 | // Prints the list of supported KAREZ-26 control room commands.
+1663 | // Inputs: none. Output: command help summary to cout.
+1664 | void printHelp() {
+1665 |     cout << "Commands: ID n | PARAMS | PEOPLE | SHARE | TANKER | MAP | PIPES | "
+1666 |          << "REPORT | FIND code | TESTMAP r c | TESTPIPES n m | ALL | SIGN | "
+1667 |          << "HELP | QUIT\n";
+1668 | }
+1669 | 
+1670 | // Dispatches a single control room command using a switch statement.
+1671 | // Inputs: cmd code, words[], wc. Input/Outputs: hasID, id; returns false on QUIT.
+1672 | bool executeCommand(int cmd, char words[][MAX_LINE], int wc, bool &hasID, int &id) {
+1673 |     if (cmd == 0)  { cout << "ERROR: unknown command\n"; return true; }
+1674 |     if (cmd == 14) { printHelp(); return true; }
+1675 |     if (cmd == 15) return false;
+1676 |     if (cmd != 1 && !hasID) { cout << "ERROR: give ID first\n"; return true; }
+1677 |     int a1 = 0, a2 = 0;
+1678 |     switch (cmd) {
+1679 |         case 1:
+1680 |             if (wc < 2) { cout << "ERROR: missing value\n"; break; }
+1681 |             if (!textToInt(words[1], a1)) { cout << "ERROR: bad number\n"; break; }
+1682 |             if (a1 > 999999) { cout << "ERROR: ID must be from 0 to 999999\n"; break; }
+1683 |             id = a1; hasID = true; runPart0(id, true); break;
+1684 |         case 2: runPart0(id, true); break;
+1685 |         case 3: runPart1(id, true); break;
+1686 |         case 4: runPart2(id, true); break;
+1687 |         case 5: runPart3(id, true); break;
+1688 |         case 6: runPart4(id, true); break;
+1689 |         case 7: runPart5(id, true); break;
+1690 |         case 8: runPart6(id, true); break;
+1691 |         case 9:
+1692 |             if (wc < 2) { cout << "ERROR: missing value\n"; break; }
+1693 |             runFindCommand(id, words[1]); break;
+1694 |         case 10:
+1695 |             if (wc < 3) { cout << "ERROR: missing value\n"; break; }
+1696 |             if (!textToInt(words[1], a1) || !textToInt(words[2], a2)) {
+1697 |                 cout << "ERROR: bad number\n"; break;
+1698 |             }
+1699 |             handleTestMap(id % 8, a1, a2); break;
+1700 |         case 11:
+1701 |             if (wc < 3) { cout << "ERROR: missing value\n"; break; }
+1702 |             if (!textToInt(words[1], a1) || !textToInt(words[2], a2)) {
+1703 |                 cout << "ERROR: bad number\n"; break;
+1704 |             }
+1705 |             handleTestPipes(a1, a2); break;
+1706 |         case 12: runAllOrSign(id, true); break;
+1707 |         case 13: runAllOrSign(id, false); break;
+1708 |     }
+1709 |     return true;
+1710 | }
+1711 | 
+1712 | // Runs the interactive KAREZ-26 control room command loop until QUIT or EOF.
+1713 | // Inputs: commands from cin. Outputs: echoed commands and outputs to cout.
+1714 | void runControlRoom() {
+1715 |     bool hasID = false;
+1716 |     int id = 0;
+1717 |     char line[MAX_LINE], words[MAX_WORDS][MAX_LINE];
+1718 |     while (cin.getline(line, MAX_LINE)) {
+1719 |         cout << ">> " << line << "\n";
+1720 |         int wc = splitWords(line, words, MAX_WORDS);
+1721 |         if (wc == 0) continue;
+1722 |         strToUpper(words[0]);
+1723 |         int cmd = getCommandCode(words[0]);
+1724 |         if (!executeCommand(cmd, words, wc, hasID, id)) break;
+1725 |     }
+1726 | }
+1727 | 
+1728 | // Entry point: prints the required student header line and starts control room.
+1729 | // Inputs: none. Output: returns 0 upon normal program termination.
+1730 | int main() {
+1731 |     cout << "KAREZ-26 by Muhammad Bilal, CMS ID 600757\n";
+1732 |     runControlRoom();
+1733 |     return 0;
+1734 | }

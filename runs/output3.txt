@@ -1,0 +1,121 @@
+KAREZ-26 by Muhammad Bilal, CMS ID 600757
+>> PARAMS
+ERROR: give ID first
+>> FOOBAR
+ERROR: unknown command
+>> ID
+ERROR: missing value
+>> ID 12a3
+ERROR: bad number
+>> ID 1000000
+ERROR: ID must be from 0 to 999999
+>> HELP
+Commands: ID n | PARAMS | PEOPLE | SHARE | TANKER | MAP | PIPES | REPORT | FIND code | TESTMAP r c | TESTPIPES n m | ALL | SIGN | HELP | QUIT
+>> ID 600757
+=== PART 0: PERSONAL PARAMETERS (ID 600757) ===
+N    = 15
+PCT  = 48
+VAR  = 1
+M    = 11
+Q    = 12500
+R    = 14
+C    = 17
+SM   = 6
+DIR  = 5
+KW   = 2
+KB   = 3
+NR   = 7
+K    = 23
+P0 SIGNATURE = 70810419
+>> TESTMAP 5 5
+>> 366 356 354 350 336
+>> 355 348 343 339 330
+>> 375 362 358 354 347
+>> 388 381 371 372 371
+>> 406 393 392 392 394
+Flow map:
+v v v > v 
+> > > > o 
+^ ^ ^ ^ ^ 
+^ ^ ^ ^ ^ 
+^ ^ ^ ^ ^ 
+Basin map:
+A A A A A 
+A A A A A 
+A A A A A 
+A A A A A 
+A A A A A 
+Basin table:
+Basin  Sink(r,c)  Height  Kind     Cells     Water(L)
+  A    ( 1, 4)      330  NATURAL     25            0
+Calls: with memory = 49, without memory = 110
+>> TESTMAP 1 1
+>> 100
+Flow map:
+o 
+Basin map:
+A 
+Basin table:
+Basin  Sink(r,c)  Height  Kind     Cells     Water(L)
+  A    ( 0, 0)      100  NATURAL      1            0
+Calls: with memory = 1, without memory = 1
+>> TESTMAP 3 3
+>> 50 50 50
+>> 50 50 50
+>> 50 50 50
+Flow map:
+o o o 
+o o o 
+o o o 
+Basin map:
+A B C 
+D E F 
+G H I 
+Basin table:
+Basin  Sink(r,c)  Height  Kind     Cells     Water(L)
+  A    ( 0, 0)       50  NATURAL      1            0
+  B    ( 0, 1)       50  NATURAL      1            0
+  C    ( 0, 2)       50  NATURAL      1            0
+  D    ( 1, 0)       50  NATURAL      1            0
+  E    ( 1, 1)       50  NATURAL      1            0
+  F    ( 1, 2)       50  NATURAL      1            0
+  G    ( 2, 0)       50  NATURAL      1            0
+  H    ( 2, 1)       50  NATURAL      1            0
+  I    ( 2, 2)       50  NATURAL      1            0
+Calls: with memory = 9, without memory = 9
+>> TESTPIPES 4 3
+>> A B
+>> B C
+>> B D
+TESTPIPES (4 reservoirs, 3 pipes): Kirchhoff = 1 (det calls = 10), Groups = 1 (checked = 1)
+>> TESTPIPES 4 6
+>> A B
+>> A C
+>> A D
+>> B C
+>> B D
+>> C D
+TESTPIPES (4 reservoirs, 6 pipes): Kirchhoff = 16 (det calls = 10), Groups = 16 (checked = 20)
+>> TESTPIPES 5 10
+>> A B
+>> A C
+>> A D
+>> A E
+>> B C
+>> B D
+>> B E
+>> C D
+>> C E
+>> D E
+TESTPIPES (5 reservoirs, 10 pipes): Kirchhoff = 125 (det calls = 41), Groups = 125 (checked = 210)
+>> TESTPIPES 4 2
+>> A B
+>> C D
+TESTPIPES (4 reservoirs, 2 pipes): Kirchhoff = 0 (det calls = 10), Groups = 0 (checked = 0)
+>> FIND
+ERROR: missing value
+>> TESTMAP 5
+ERROR: missing value
+>> TESTPIPES 4 abc
+ERROR: bad number
+>> QUIT
