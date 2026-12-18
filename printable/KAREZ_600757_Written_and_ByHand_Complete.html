@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KAREZ-26 Complete Written &amp; By-Hand Submission — Muhammad Bilal (600757)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 13mm 13mm 13mm;
+    @top-right {
+      content: "Muhammad Bilal | CMS ID: 600757";
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8pt;
+      color: #475569;
+    }
+    @bottom-center {
+      content: "KAREZ-26 Written & By-Hand Solutions — Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8pt;
+      color: #64748b;
+    }
+  }
+  @page :first {
+    @top-right { content: normal; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Liberation Sans", Arial, sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.38;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .cover-banner {
+    border: 2px solid #0f172a;
+    border-radius: 6px;
+    padding: 11px 16px;
+    background: #f8fafc;
+    margin-bottom: 10px;
+  }
+  .cover-banner h1 {
+    margin: 0 0 3px 0;
+    font-size: 16pt;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+  }
+  .cover-subtitle {
+    font-size: 9.6pt;
+    color: #334155;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 14px;
+    font-size: 8.9pt;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 6px;
+  }
+  .meta-grid div strong { color: #0f172a; }
+
+  .section-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+  h2 {
+    font-size: 12.2pt;
+    color: #0f172a;
+    border-bottom: 2px solid #1d4ed8;
+    padding-bottom: 2px;
+    margin: 10px 0 6px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.1pt;
+    color: #1e3a8a;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 9.3pt;
+    color: #334155;
+    margin: 6px 0 3px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 3px 0 5px 0; }
+  ul, ol { margin: 3px 0 5px 0; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+
+  .info-strip {
+    background: #eff6ff;
+    border-left: 3.5px solid #2563eb;
+    padding: 5px 9px;
+    margin: 5px 0 8px 0;
+    font-size: 8.8pt;
+    color: #1e3a8a;
+  }
+
+  .math-block {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin: 5px 0 6px 0;
+    text-align: center;
+    font-family: "Cambria Math", "Liberation Serif", Georgia, serif;
+    font-size: 9.8pt;
+    color: #0f172a;
+  }
+  .math {
+    font-family: "Cambria Math", "Liberation Serif", Georgia, serif;
+    font-size: 9.6pt;
+  }
+  code, pre {
+    font-family: "Consolas", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 0.5px 3.5px;
+    border-radius: 3px;
+    font-size: 8.4pt;
+    color: #0f172a;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 9px;
+    font-size: 8.2pt;
+    line-height: 1.32;
+    margin: 4px 0 6px 0;
+    white-space: pre;
+    overflow-x: visible;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 8px 0;
+    font-size: 8.5pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 3.5px 5.5px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td.num, th.num { text-align: right; }
+  td.ctr, th.ctr { text-align: center; }
+  tr.highlight td { background: #fef3c7 !important; font-weight: 600; }
+  tr.highlight-green td { background: #dcfce7 !important; font-weight: 600; }
+  tr.total-row td { background: #e2e8f0 !important; font-weight: 700; }
+
+  .compact-table td, .compact-table th {
+    padding: 2.2px 4.5px;
+    font-size: 7.9pt;
+    line-height: 1.24;
+  }
+  .ultra-compact td, .ultra-compact th {
+    padding: 2px 4px;
+    font-size: 7.4pt;
+    line-height: 1.2;
+  }
+  .ultra-compact code { font-size: 7.2pt; }
+
+  .diagram-box {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 6px;
+    margin: 5px 0 7px 0;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 8pt;
+    color: #475569;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  /* Matrix rendering */
+  .matrix-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin: 5px 0;
+    font-family: "Cambria Math", "Liberation Serif", Georgia, serif;
+    font-size: 9.4pt;
+  }
+  .mat {
+    display: inline-table;
+    border-left: 1.6px solid #0f172a;
+    border-right: 1.6px solid #0f172a;
+    border-radius: 4px;
+    padding: 1px 4px;
+    margin: 0 2px;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 5px 1px;
+    width: auto;
+  }
+  .mat td {
+    border: none !important;
+    background: transparent !important;
+    padding: 0.5px 2px;
+    text-align: right;
+    font-size: 9pt;
+  }
+  .det {
+    display: inline-table;
+    border-left: 1.4px solid #0f172a;
+    border-right: 1.4px solid #0f172a;
+    padding: 1px 4px;
+    margin: 0 1px;
+    vertical-align: middle;
+    border-collapse: separate;
+    border-spacing: 4px 1px;
+    width: auto;
+  }
+  .det td {
+    border: none !important;
+    background: transparent !important;
+    padding: 0.5px 2px;
+    text-align: right;
+    font-size: 8.6pt;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .two-col-h5 {
+    display: grid;
+    grid-template-columns: 0.65fr 1.35fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .reflection-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f766e;
+    border-radius: 4px;
+    padding: 6px 10px;
+    margin: 4px 0 6px 0;
+    font-size: 8.9pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER & H0 ==================== -->
+<div class="cover-banner">
+  <h1>KAREZ-26: Water for the Quetta Valley</h1>
+  <div class="cover-subtitle">Complete Written Answers (W1–W6) &amp; By-Hand Tasks (H0, H2–H6)</div>
+  <div class="meta-grid">
+    <div><strong>Student Name:</strong> Muhammad Bilal</div>
+    <div><strong>CMS ID:</strong> 600757</div>
+    <div><strong>Course:</strong> Introduction to Computer Programming (BSCS / BS AI)</div>
+    <div><strong>Term:</strong> Fall 2026 — Assignment 3 (CLO 2)</div>
+    <div><strong>Institution:</strong> NUST Balochistan Campus (NBC), Quetta</div>
+    <div><strong>Final Signature:</strong> <code>466360722</code> (Demo <code>314159</code>: <code>931638508</code>)</div>
+  </div>
+</div>
+
+<h2>H0: Personal Parameter Sheet (CMS ID = 600757)</h2>
+<div class="info-strip">
+  <strong>Student ID (last 6 digits):</strong> <code>ID = 600757</code> &nbsp;|&nbsp;
+  All divisions <code>/</code> are C++ integer divisions (truncating toward zero) and <code>%</code> is remainder.
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th class="ctr" style="width:4%">#</th>
+      <th class="ctr" style="width:9%">Param</th>
+      <th style="width:24%">Meaning</th>
+      <th style="width:21%">Formula</th>
+      <th style="width:34%">Step-by-Step Working</th>
+      <th class="num" style="width:8%">Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="ctr">1</td><td class="ctr"><strong>N</strong></td><td>Number of mohallas</td><td><code>12 + ID % 7</code></td><td>600757 = 7 × 85822 + 3 → 3; 12 + 3 = 15</td><td class="num"><strong>15</strong></td></tr>
+    <tr><td class="ctr">2</td><td class="ctr"><strong>PCT</strong></td><td>Percent of demand available</td><td><code>40 + ID % 31</code></td><td>600757 = 31 × 19379 + 8 → 8; 40 + 8 = 48</td><td class="num"><strong>48</strong></td></tr>
+    <tr><td class="ctr">3</td><td class="ctr"><strong>VAR</strong></td><td>Rule inside Policy A (0 or 1)</td><td><code>ID % 2</code></td><td>600757 = 2 × 300378 + 1 → 1</td><td class="num"><strong>1</strong></td></tr>
+    <tr><td class="ctr">4</td><td class="ctr"><strong>M</strong></td><td>Number of tanker requests</td><td><code>10 + ID % 6</code></td><td>600757 = 6 × 100126 + 1 → 1; 10 + 1 = 11</td><td class="num"><strong>11</strong></td></tr>
+    <tr><td class="ctr">5</td><td class="ctr"><strong>Q</strong></td><td>Tanker capacity (litres)</td><td><code>12000 + 500*(ID%13)</code></td><td>600757 = 13 × 46212 + 1 → 1; 12000 + 500 = 12500</td><td class="num"><strong>12500</strong></td></tr>
+    <tr><td class="ctr">6</td><td class="ctr"><strong>R</strong></td><td>Rows of the valley map</td><td><code>12 + ID % 5</code></td><td>600757 = 5 × 120151 + 2 → 2; 12 + 2 = 14</td><td class="num"><strong>14</strong></td></tr>
+    <tr><td class="ctr">7</td><td class="ctr"><strong>C</strong></td><td>Columns of the valley map</td><td><code>16 + (ID/10) % 7</code></td><td>60075 = 7 × 8582 + 1 → 1; 16 + 1 = 17</td><td class="num"><strong>17</strong></td></tr>
+    <tr><td class="ctr">8</td><td class="ctr"><strong>SM</strong></td><td>Smoothing rounds</td><td><code>5 + (ID/100) % 3</code></td><td>6007 = 3 × 2002 + 1 → 1; 5 + 1 = 6</td><td class="num"><strong>6</strong></td></tr>
+    <tr><td class="ctr">9</td><td class="ctr"><strong>DIR</strong></td><td>Direction order (Part 4)</td><td><code>ID % 8</code></td><td>600757 = 8 × 75094 + 5 → 5 (<code>W S E N</code>)</td><td class="num"><strong>5</strong></td></tr>
+    <tr><td class="ctr">10</td><td class="ctr"><strong>KW</strong></td><td>Number of wells</td><td><code>2 + (ID/1000) % 3</code></td><td>600 = 3 × 200 + 0 → 0; 2 + 0 = 2</td><td class="num"><strong>2</strong></td></tr>
+    <tr><td class="ctr">11</td><td class="ctr"><strong>KB</strong></td><td>Number of rock cells</td><td><code>3 + (ID/10000) % 4</code></td><td>60 = 4 × 15 + 0 → 0; 3 + 0 = 3</td><td class="num"><strong>3</strong></td></tr>
+    <tr><td class="ctr">12</td><td class="ctr"><strong>NR</strong></td><td>Number of reservoirs</td><td><code>6 + (ID/7) % 3</code></td><td>85822 = 3 × 28607 + 1 → 1; 6 + 1 = 7</td><td class="num"><strong>7</strong></td></tr>
+    <tr><td class="ctr">13</td><td class="ctr"><strong>K</strong></td><td>Walk length (Part 5)</td><td><code>20 + ID % 11</code></td><td>600757 = 11 × 54614 + 3 → 3; 20 + 3 = 23</td><td class="num"><strong>23</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Program Verification Check:</strong> Running <code>KAREZ_600757.cpp</code> with <code>ID 600757</code> produces the exact same 13 values and <code>P0 SIGNATURE = 70810419</code>.</p>
+
+<!-- ==================== PART 1: W1 ==================== -->
+<div class="section-break"></div>
+<h2>Part 1: Written Answers (W1)</h2>
+
+<h3>W1.1 — Integer Overflow in the Random Number Generator</h3>
+<p><strong>Calculation (ID = 600757):</strong></p>
+<ol>
+  <li>Initial Part 1 state: <span class="math">state<sub>0</sub> = 600757 × 10 + 1 = <strong>6,007,571</strong></span></li>
+  <li>Multiply by 48,271: <span class="math">6,007,571 × 48,271 = <strong>289,991,459,741</strong></span></li>
+  <li>Compare with largest 32-bit signed <code>int</code> (<span class="math">2<sup>31</sup> − 1 = 2,147,483,647</span>):
+    <strong>289,991,459,741 &gt; 2,147,483,647</strong> — yes, it is roughly <strong>135 times larger</strong> than <code>INT_MAX</code>.</li>
+</ol>
+<p><strong>Experiment with <code>int state</code> (compiled with <code>g++</code>):</strong> The first three calls to <code>nextRandom(state)</code> produce:
+  (1) <code>-2066316387</code>, (2) <code>-1132801869</code>, (3) <code>2044594173</code>.</p>
+<p><strong>Explanation of What Went Wrong:</strong> A 32-bit signed <code>int</code> holds values in <span class="math">[−2,147,483,648, +2,147,483,647]</span>. Because <span class="math">6,007,571 × 48,271</span> exceeds <code>INT_MAX</code>, the multiplication overflows before <code>% 2147483647</code> is applied. In 32-bit two's-complement arithmetic, upper bits are truncated and the value wraps around to a negative/corrupted number (<code>-2066316387</code>), and in C++ the <code>%</code> operator preserves the negative sign. Every subsequent random draw becomes invalid, potentially causing negative sizes/indices and wrong signatures. Using 64-bit <code>long long</code> (max ≈ 9.22 × 10<sup>18</sup>) holds <span class="math">2,147,483,646 × 48,271 ≈ 1.04 × 10<sup>14</sup></span> safely.</p>
+
+<h3>W1.2 — Number of Possible Mohalla Codes and the "Draw Again" Rule</h3>
+<p>Each mohalla code has format <code>L1 L2 - d1 d2 d3</code>: <code>L1</code> has 26 choices (<code>A</code>–<code>Z</code>), <code>L2</code> has 26 choices (<code>A</code>–<code>Z</code>), and <code>num</code> ∈ [100, 999] has 900 choices:</p>
+<div class="math-block">Total distinct codes = 26 × 26 × 900 = 676 × 900 = <strong>608,400</strong></div>
+<p><strong>Why equal codes are rare:</strong> For <code>ID = 600757</code>, <span class="math">N = 15</span> mohallas give <span class="math">C(15, 2) = (15 × 14) / 2 = 105</span> unordered pairs. With a <span class="math">1 / 608,400</span> collision chance per pair, the collision probability is approximately <span class="math">105 / 608,400 ≈ 0.000173</span> (about <strong>0.017%</strong>, or less than 1 in 5,700).</p>
+<p><strong>Why "draw again" is still required:</strong> (1) Across 1,000,000 possible 6-digit IDs, ~170+ IDs will naturally collide. (2) Part 6's <code>FIND code</code> command depends on unique mohalla codes so every lookup is unambiguous. (3) If a viva test ID triggers a collision, redrawing keeps our random stream and signatures identical to the reference solution.</p>
+
+<!-- ==================== PART 2: W2 & H2 ==================== -->
+<div class="section-break"></div>
+<h2>Part 2: Written Answers (W2) &amp; By-Hand Tasks (H2)</h2>
+<div class="info-strip">
+  <strong>Parameters:</strong> N = 15, PCT = 48, VAR = 1 &nbsp;|&nbsp; Total Demand D = 2,216,465 L &nbsp;|&nbsp; Available Water V = 1,063,903 L
+</div>
+
+<h3>W2.1 — Overflow in Policy B (V × d)</h3>
+<ul>
+  <li>Largest-demand mohalla: <strong>Mohalla 5 (<code>OJ-492</code>, Residential, 4,100 residents)</strong> with <span class="math">d<sub>5</sub> = 307,500 L</span>.</li>
+  <li>Exact product: <span class="math">V × d<sub>5</sub> = 1,063,903 × 307,500 = <strong>327,150,172,500</strong></span> &gt; <code>2,147,483,647</code> (~152× larger than <code>INT_MAX</code>, requiring 39 bits).</li>
+  <li><strong>With 32-bit <code>int</code>:</strong> <code>V * d5</code> wraps modulo 2<sup>32</sup> to <code>732,658,004</code>. Dividing by <span class="math">D = 2,216,465</span> prints <strong><code>330</code> litres</strong> instead of the true <strong><code>147,600</code> litres</strong>. Other mohallas also overflow (some to negative values), corrupting <code>sum(base)</code>, <code>left</code>, and the P2 signature.</li>
+</ul>
+
+<h3>W2.2 — Comparing Policies A and B</h3>
+<div class="two-col">
+  <div>
+    <table class="compact-table">
+      <thead>
+        <tr><th>Measure</th><th class="num">Policy A (VAR=1)</th><th class="num">Policy B</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>FULL</strong> (a<sub>i</sub> = d<sub>i</sub>)</td><td class="num"><strong>7</strong></td><td class="num"><strong>0</strong></td></tr>
+        <tr><td><strong>ZERO</strong> (a<sub>i</sub> = 0)</td><td class="num"><strong>7</strong></td><td class="num"><strong>0</strong></td></tr>
+        <tr><td><strong>MIN%</strong></td><td class="num"><strong>0%</strong></td><td class="num"><strong>47%</strong></td></tr>
+        <tr><td><strong>AVG%</strong></td><td class="num"><strong>46%</strong></td><td class="num"><strong>47%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size:8.9pt;">
+    <p><strong>Policy A (Order: 13, 15, 4, 5, 2, 3, 7, 12, 11, 6, 14, 10, 9, 8, 1):</strong> Winners (100%): all 3 Schools (13, 15, 4) and 4 largest Residential mohallas (5, 2, 3, 7). Partial loser: Mohalla 12 (6,563 L = 3%). Complete losers (0 L): Residential 11, 6, 14, 10 and all Farms 9, 8, 1.</p>
+    <p><strong>Policy B:</strong> Winners vs. A: the 7 zero-water mohallas and Mohalla 12 rise from 0–3% to 47–48%. Losers vs. A: Schools (13, 15, 4) and large Residential (5, 2, 3, 7) drop from 100% to 47–48%.</p>
+  </div>
+</div>
+
+<h3>W2.3 — Custom Policy C (Essential Services First, Fair Share for the Rest)</h3>
+<p><strong>Explanation:</strong> Policy C protects public health without leaving neighbourhoods dry. In Stage 1, every <strong>Hospital (H)</strong> and <strong>School (S)</strong> receives <strong>100%</strong> of its daily demand provided total essential demand <span class="math">D<sub>ess</sub> &lt; V</span> (otherwise, <span class="math">V</span> is shared proportionally among essential mohallas using Policy B). In Stage 2, all remaining water <span class="math">V<sub>rem</sub> = V − D<sub>ess</sub></span> is distributed proportionally via the <strong>Largest Remainder Method (Policy B)</strong> among all <strong>Residential (R)</strong> and <strong>Farm (F)</strong> mohallas. Every allocation satisfies <span class="math">0 ≤ a<sub>i</sub> ≤ d<sub>i</sub></span> and sums to <span class="math">V</span> exactly.</p>
+
+<div class="two-col">
+  <div>
+<pre style="margin-top:2px;">POLICY_C(N, V, type[], d[]):
+  split indices into essential (H, S) and other (R, F)
+  D_ess = sum(d[i] for i in essential)
+  if essential not empty and D_ess >= V:
+    applyLargestRemainder(essential, V)
+    set a[i] = 0 for all i in other; return
+  for i in essential: a[i] = d[i]
+  V_rem = V - D_ess
+  if other not empty and V_rem > 0:
+    applyLargestRemainder(other, V_rem)</pre>
+  </div>
+  <div>
+    <table class="compact-table" style="margin-top:2px;">
+      <thead>
+        <tr><th>Measure</th><th class="num">Policy A</th><th class="num">Policy B</th><th class="num">Policy C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>FULL</strong></td><td class="num">7</td><td class="num">0</td><td class="num"><strong>3</strong> (S: 4,13,15)</td></tr>
+        <tr><td><strong>ZERO</strong></td><td class="num">7</td><td class="num">0</td><td class="num"><strong>0</strong></td></tr>
+        <tr><td><strong>MIN%</strong></td><td class="num">0%</td><td class="num">47%</td><td class="num"><strong>46%</strong></td></tr>
+        <tr><td><strong>AVG%</strong></td><td class="num">46%</td><td class="num">47%</td><td class="num"><strong>56%</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.6pt;margin-top:4px;"><strong>Trade-offs:</strong> Better than A on <code>ZERO</code> (0 vs 7), <code>MIN%</code> (46% vs 0%), <code>AVG%</code> (56% vs 46%); better than B on <code>FULL</code> (3 vs 0) and <code>AVG%</code> (56% vs 47%); slightly lower than A on <code>FULL</code> (3 vs 7) and 1% below B on <code>MIN%</code> (46% vs 47%).</p>
+  </div>
+</div>
+
+<h3>W2.4 — Reflection: Living in the Mohalla with the Smallest Percentage Under Policy C</h3>
+<div class="reflection-box">
+  Under Policy C, the smallest percentage is <strong>46%</strong>, shared across Residential and Farm mohallas (such as residential <code>OJ-492</code> or <code>PT-825</code>). Living on less than half of normal daily water would require careful household rationing of bathing, laundry, and cleaning. However, compared with Policy A—where seven entire mohallas receive zero litres—having 46% guarantees daily safe drinking and cooking water for every family. Knowing that just a 1-percentage-point reduction from Policy B's 47% keeps all three schools (<code>NW-415</code>, <code>BT-126</code>, <code>JJ-315</code>) at 100% feels genuinely fair because our own children attend those schools. I still consider Policy C fair overall, though during severe drought I would also weight Residential drinking water slightly above Farm irrigation.
+</div>
+
+<h3>W2.5 — Binary Search vs. Linear Search for 1,000,000 Mohallas</h3>
+<p><strong>Binary search (worst case):</strong> <span class="math">⌈log<sub>2</sub>(1,000,000)⌉ = <strong>20 comparisons</strong></span> (since <span class="math">2<sup>19</sup> = 524,288 &lt; 1,000,000 &lt; 1,048,576 = 2<sup>20</sup></span>), because each check halves the interval <code>[lo, hi)</code>.
+<strong>Linear search (worst case):</strong> <strong>1,000,000 comparisons</strong> when <span class="math">X</span> is ≥ every demand, scanning all elements one by one (<span class="math">O(N)</span> vs <span class="math">O(log N)</span> — binary search is ~50,000× faster).</p>
+
+<!-- ==================== H2(a) & H2(b) ==================== -->
+<div class="section-break"></div>
+<h3>H2(a) — Flowchart of Policy A (Standard Flowchart Symbols)</h3>
+<div class="diagram-box">
+  <svg viewBox="0 0 680 435" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+      </marker>
+    </defs>
+    <!-- Start (Oval) -->
+    <rect x="245" y="8" width="190" height="30" rx="15" ry="15" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="340" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Start Policy A</text>
+    <line x1="340" y1="38" x2="340" y2="54" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Input (Parallelogram) -->
+    <polygon points="180,55 515,55 495,87 160,87" fill="#fef9c3" stroke="#b45309" stroke-width="1.5"/>
+    <text x="338" y="75" text-anchor="middle" font-size="10.5" fill="#0f172a">Input N, V, VAR, mType[0..N−1], d[0..N−1]</text>
+    <line x1="340" y1="87" x2="340" y2="103" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Init order -->
+    <rect x="200" y="104" width="280" height="28" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+    <text x="340" y="122" text-anchor="middle" font-size="10.5" fill="#0f172a">Set order[i] = i for i = 0 .. N−1</text>
+    <line x1="340" y1="132" x2="340" y2="148" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Sort order -->
+    <rect x="145" y="149" width="390" height="38" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+    <text x="340" y="165" text-anchor="middle" font-size="10.2" fill="#0f172a">Sort order[] by Type (H, S, R, F), then Demand</text>
+    <text x="340" y="180" text-anchor="middle" font-size="10.2" fill="#0f172a">(asc if VAR = 0, desc if VAR = 1), tie-break smaller index</text>
+    <line x1="340" y1="187" x2="340" y2="203" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- rem = V, i = 0 -->
+    <rect x="255" y="204" width="170" height="26" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+    <text x="340" y="221" text-anchor="middle" font-size="10.5" fill="#0f172a">rem = V,  i = 0</text>
+    <line x1="340" y1="230" x2="340" y2="246" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <!-- Decision: i < N ? (Diamond) -->
+    <polygon points="340,247 415,270 340,293 265,270" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="340" y="274" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">i &lt; N ?</text>
+
+    <!-- No branch to Output -> End -->
+    <line x1="415" y1="270" x2="466" y2="270" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <text x="438" y="264" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">No</text>
+    <polygon points="480,252 666,252 652,288 466,288" fill="#fef9c3" stroke="#b45309" stroke-width="1.5"/>
+    <text x="566" y="268" text-anchor="middle" font-size="9.8" fill="#0f172a">Output order[]</text>
+    <text x="566" y="281" text-anchor="middle" font-size="9.8" fill="#0f172a">and allocA[0..N−1]</text>
+    <line x1="566" y1="288" x2="566" y2="314" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="516" y="315" width="100" height="28" rx="14" ry="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+    <text x="566" y="333" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">End</text>
+
+    <!-- Yes branch -->
+    <line x1="340" y1="293" x2="340" y2="309" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <text x="353" y="304" font-size="9.5" font-weight="700" fill="#15803d">Yes</text>
+
+    <!-- idx = order[i] & decision rem >= d[idx] -->
+    <rect x="275" y="310" width="130" height="23" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+    <text x="340" y="325" text-anchor="middle" font-size="10" fill="#0f172a">idx = order[i]</text>
+    <line x1="340" y1="333" x2="340" y2="345" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+    <polygon points="340,346 426,367 340,388 254,367" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="340" y="371" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f172a">rem ≥ d[idx] ?</text>
+
+    <!-- Yes (Left) -->
+    <line x1="254" y1="367" x2="215" y2="367" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <text x="236" y="361" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15803d">Yes</text>
+    <rect x="75" y="349" width="139" height="36" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+    <text x="144" y="364" text-anchor="middle" font-size="9.6" fill="#0f172a">allocA[idx] = d[idx]</text>
+    <text x="144" y="378" text-anchor="middle" font-size="9.6" fill="#0f172a">rem = rem − d[idx]</text>
+
+    <!-- No (Right) -->
+    <line x1="426" y1="367" x2="466" y2="367" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <text x="444" y="361" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b91c1c">No</text>
+    <rect x="467" y="349" width="130" height="36" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+    <text x="532" y="364" text-anchor="middle" font-size="9.6" fill="#0f172a">allocA[idx] = rem</text>
+    <text x="532" y="378" text-anchor="middle" font-size="9.6" fill="#0f172a">rem = 0</text>
+
+    <!-- Join into i = i + 1 -->
+    <polyline points="144,385 144,412 282,412" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <polyline points="532,385 532,412 398,412" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="283" y="399" width="114" height="26" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>
+    <text x="340" y="416" text-anchor="middle" font-size="10.2" fill="#0f172a">i = i + 1</text>
+
+    <!-- Loop back to i < N ? -->
+    <polyline points="283,412 36,412 36,270 264,270" fill="none" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+  </svg>
+  <div class="diagram-caption">Standard symbols: Oval = Start/End, Parallelogram = Input/Output, Rectangle = Process, Diamond = Decision</div>
+</div>
+
+<h3>H2(b) — Hand Trace Table of Policy B on First 4 Mohallas</h3>
+<p><strong>Given first 4 mohallas (ID <code>600757</code>, PCT = 48):</strong>
+  d<sub>1</sub> = 48,000 (<code>VQ-405</code>, F),
+  d<sub>2</sub> = 265,650 (<code>PT-825</code>, R),
+  d<sub>3</sub> = 216,075 (<code>OL-374</code>, R),
+  d<sub>4</sub> = 16,320 (<code>NW-415</code>, S).</p>
+<div class="math-block">
+  D<sub>4</sub> = 48,000 + 265,650 + 216,075 + 16,320 = <strong>546,045 L</strong> &nbsp;&nbsp;|&nbsp;&nbsp;
+  V<sub>4</sub> = ⌊(546,045 × 48) / 100⌋ = ⌊26,210,160 / 100⌋ = <strong>262,101 L</strong>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th class="ctr">Mohalla i</th>
+      <th class="num">Demand d<sub>i</sub></th>
+      <th class="num">V<sub>4</sub> × d<sub>i</sub></th>
+      <th class="num">base<sub>i</sub> = (V<sub>4</sub>·d<sub>i</sub>)/D<sub>4</sub></th>
+      <th class="num">rem<sub>i</sub> = (V<sub>4</sub>·d<sub>i</sub>) mod D<sub>4</sub></th>
+      <th class="ctr">Rank</th>
+      <th class="ctr">Extra?</th>
+      <th class="num">Final a<sub>i</sub></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="ctr"><strong>1</strong></td><td class="num">48,000</td><td class="num">12,580,848,000</td><td class="num">23,039</td><td class="num"><strong>517,245</strong></td><td class="ctr">1st</td><td class="ctr"><strong>+1</strong></td><td class="num"><strong>23,040</strong></td></tr>
+    <tr><td class="ctr"><strong>2</strong></td><td class="num">265,650</td><td class="num">69,627,130,650</td><td class="num">127,511</td><td class="num"><strong>386,655</strong></td><td class="ctr">3rd</td><td class="ctr"><strong>+1</strong></td><td class="num"><strong>127,512</strong></td></tr>
+    <tr><td class="ctr"><strong>3</strong></td><td class="num">216,075</td><td class="num">56,633,473,575</td><td class="num">103,715</td><td class="num"><strong>416,400</strong></td><td class="ctr">2nd</td><td class="ctr"><strong>+1</strong></td><td class="num"><strong>103,716</strong></td></tr>
+    <tr><td class="ctr"><strong>4</strong></td><td class="num">16,320</td><td class="num">4,277,488,320</td><td class="num">7,833</td><td class="num">317,835</td><td class="ctr">4th</td><td class="ctr">+0</td><td class="num"><strong>7,833</strong></td></tr>
+    <tr class="total-row"><td class="ctr">Total</td><td class="num">546,045</td><td class="ctr">—</td><td class="num">262,098</td><td class="ctr">—</td><td class="ctr">—</td><td class="ctr">+3</td><td class="num">262,101</td></tr>
+  </tbody>
+</table>
+<p><strong>Check:</strong> <span class="math">sum(base) = 262,098</span>; <span class="math">left = 262,101 − 262,098 = <strong>3</strong> (&lt; 4)</span>. Top 3 remainders (Mohallas 1, 3, 2) receive +1 litre each; verification sum <span class="math">23,040 + 127,512 + 103,716 + 7,833 = <strong>262,101</strong> = V<sub>4</sub></span>.</p>
+
+<!-- ==================== PART 3: W3 & H3 ==================== -->
+<div class="section-break"></div>
+<h2>Part 3: Written Answers (W3) &amp; By-Hand Task (H3)</h2>
+<div class="info-strip">
+  <strong>Parameters:</strong> M = 11, Q = 12,500 L &nbsp;|&nbsp; Best Group: {3, 6, 9} (11,300 L, Priority 26) &nbsp;|&nbsp; Calls: V1 = 4095, V2 = 409, V3 = 236
+</div>
+
+<h3>W3.1 — Why Version 1 Always Makes 2<sup>M+1</sup> − 1 Calls</h3>
+<p>Version 1 unconditionally makes 2 recursive calls (TAKE and SKIP) at every request from level 0 to level <span class="math">M − 1</span>, stopping at level <span class="math">M</span>. This produces a complete binary tree of depth <span class="math">M</span> with <span class="math">2<sup>k</sup></span> calls at level <span class="math">k</span>:</p>
+<div class="math-block">
+  Total calls = ∑<sub>k=0..M</sub> 2<sup>k</sup> = 2<sup>M+1</sup> − 1 &nbsp;&nbsp;⇒&nbsp;&nbsp; For M = 11: 2<sup>12</sup> − 1 = 4096 − 1 = <strong>4095</strong> (matches V1 = 4095)
+</div>
+
+<h3>W3.2 — Correctness of V1/V2/V3 &amp; Why <code>&lt;</code> Cannot Become <code>&lt;=</code></h3>
+<ul>
+  <li><strong>Version 2</strong> only skips <code>TAKE</code> when <code>curLitres + s[idx] &gt; Q</code>. Since every request size <span class="math">s<sub>j</sub> &gt; 0</span>, no valid subset (≤ Q) can exist in that subtree, so V2 visits every feasible leaf in the exact same order as V1.</li>
+  <li><strong>Version 3</strong> prunes only when <code>curPrio + remainingPrio &lt; bestPrio</code>, meaning even taking every remaining request cannot match <code>bestPrio</code>.</li>
+  <li><strong>Why <code>&lt;=</code> fails:</strong> Pruning on <code>&lt;=</code> discards subtrees that <strong>tie <code>bestPrio</code> with fewer litres</strong>, violating the tie-break rule.</li>
+  <li><strong>2-Request Counterexample:</strong> Let <span class="math">Q = 5000 L</span>, Request 1: <span class="math">s<sub>1</sub> = 4000, p<sub>1</sub> = 5</span>; Request 2: <span class="math">s<sub>2</sub> = 2000, p<sub>2</sub> = 5</span>. Taking Request 1 first sets <code>best = {1}</code> (P=5, L=4000). On SKIP 1, <code>curPrio + remainingPrio = 0 + 5 = 5 == bestPrio</code>. With <code>&lt;</code>, it explores Request 2 and finds optimal <code>{2}</code> (P=5, L=2000). With <code>&lt;=</code>, it prunes immediately and wrongly returns <code>{1}</code> (4000 L).</li>
+</ul>
+
+<h3>W3.3 — Is Ahmed's Two-Trip Greedy Plan Always Best?</h3>
+<p><strong>Answer: NO.</strong> Running optimal single-trip search twice greedily can be suboptimal for two trips.</p>
+<p><strong>4-Request Counterexample (<span class="math">Q = 1000 L</span> per trip):</strong>
+  Req 1: 400 L (P=6), Req 2: 400 L (P=6), Req 3: 600 L (P=5), Req 4: 600 L (P=5).
+  <strong>Ahmed's Greedy Plan:</strong> Trip 1 picks <code>{1, 2}</code> (800 L, P=12); remaining <code>{3, 4}</code> cannot fit together (1200 &gt; 1000), so Trip 2 picks only <code>{3}</code> (600 L, P=5) → Total Priority = <strong>17</strong>.
+  <strong>Optimal 2-Trip Plan:</strong> Trip 1 picks <code>{1, 3}</code> (1000 L, P=11), Trip 2 picks <code>{2, 4}</code> (1000 L, P=11) → Total Priority = <strong>22 &gt; 17</strong>.</p>
+
+<div class="section-break"></div>
+<h3>H3 — Full 19-Call Recursion Tree (Small Test, Version 2, Requests 1–4)</h3>
+<p><strong>Data (ID 600757):</strong> R1(8500, P5), R2(4900, P5), R3(2900, P8), R4(4900, P6) &nbsp;|&nbsp;
+  <span class="math">Q<sub>4</sub> = (8500+4900+2900+4900)/2 = <strong>10,600 L</strong></span> &nbsp;|&nbsp;
+  Total calls = <strong>19</strong> &nbsp;|&nbsp; Best updates (circled): <strong>Call 5</strong> {1}, <strong>Call 9</strong> {2,3}, <strong>Call 15</strong> {3,4}.</p>
+
+<div class="diagram-box" style="padding:5px;">
+  <svg viewBox="0 0 760 350" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    </defs>
+
+    <!-- Edges -->
+    <!-- Level 0 -> 1 -->
+    <line x1="380" y1="38" x2="145" y2="70" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="380" y1="38" x2="545" y2="70" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <text x="242" y="51" font-size="8.5" font-weight="700" fill="#1d4ed8">TAKE 1</text>
+    <text x="478" y="51" font-size="8.5" font-weight="700" fill="#64748b">SKIP 1</text>
+
+    <!-- C2 -> D2, C3 -->
+    <line x1="145" y1="104" x2="62" y2="140" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#ar2)"/>
+    <line x1="145" y1="104" x2="178" y2="140" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C3 -> D3, C4 -->
+    <line x1="178" y1="174" x2="92" y2="212" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#ar2)"/>
+    <line x1="178" y1="174" x2="200" y2="212" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C4 -> D4, C5 -->
+    <line x1="200" y1="246" x2="92" y2="286" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#ar2)"/>
+    <line x1="200" y1="246" x2="215" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+
+    <!-- C6 -> C7, C13 -->
+    <line x1="545" y1="104" x2="412" y2="140" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="545" y1="104" x2="635" y2="140" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <text x="458" y="121" font-size="8.2" font-weight="700" fill="#1d4ed8">T2</text>
+    <text x="605" y="121" font-size="8.2" font-weight="700" fill="#64748b">S2</text>
+
+    <!-- C7 -> C8, C10 -->
+    <line x1="412" y1="174" x2="345" y2="212" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="412" y1="174" x2="466" y2="212" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C8 -> D8, C9 -->
+    <line x1="345" y1="246" x2="306" y2="286" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#ar2)"/>
+    <line x1="345" y1="246" x2="386" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C10 -> C11, C12 -->
+    <line x1="466" y1="246" x2="454" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="466" y1="246" x2="516" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+
+    <!-- C13 -> C14, C17 -->
+    <line x1="635" y1="174" x2="594" y2="212" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="635" y1="174" x2="695" y2="212" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C14 -> C15, C16 -->
+    <line x1="594" y1="246" x2="578" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="594" y1="246" x2="640" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <!-- C17 -> C18, C19 -->
+    <line x1="695" y1="246" x2="692" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+    <line x1="695" y1="246" x2="736" y2="286" stroke="#334155" stroke-width="1.3" marker-end="url(#ar2)"/>
+
+    <!-- Level 0: C1 -->
+    <rect x="315" y="6" width="130" height="32" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="380" y="19" text-anchor="middle" font-size="8.8" font-weight="700">Call 1: Start (R1)</text>
+    <text x="380" y="31" text-anchor="middle" font-size="8.2">L=0, P=0</text>
+
+    <!-- Level 1: C2, C6 -->
+    <rect x="85" y="71" width="120" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="145" y="84" text-anchor="middle" font-size="8.5" font-weight="700">Call 2: T1 (R2)</text>
+    <text x="145" y="96" text-anchor="middle" font-size="8">L=8500, P=5</text>
+
+    <rect x="485" y="71" width="120" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="545" y="84" text-anchor="middle" font-size="8.5" font-weight="700">Call 6: S1 (R2)</text>
+    <text x="545" y="96" text-anchor="middle" font-size="8">L=0, P=0</text>
+
+    <!-- Level 2: D2, C3, C7, C13 -->
+    <rect x="6" y="141" width="108" height="33" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.2"/>
+    <text x="60" y="154" text-anchor="middle" font-size="7.8" fill="#64748b">T2 not called</text>
+    <text x="60" y="166" text-anchor="middle" font-size="7.6" fill="#64748b">13400 &gt; 10600</text>
+
+    <rect x="124" y="141" width="108" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="178" y="154" text-anchor="middle" font-size="8.3" font-weight="700">Call 3: S2 (R3)</text>
+    <text x="178" y="166" text-anchor="middle" font-size="7.9">L=8500, P=5</text>
+
+    <rect x="358" y="141" width="108" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="412" y="154" text-anchor="middle" font-size="8.3" font-weight="700">Call 7: T2 (R3)</text>
+    <text x="412" y="166" text-anchor="middle" font-size="7.9">L=4900, P=5</text>
+
+    <rect x="581" y="141" width="108" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="635" y="154" text-anchor="middle" font-size="8.3" font-weight="700">Call 13: S2 (R3)</text>
+    <text x="635" y="166" text-anchor="middle" font-size="7.9">L=0, P=0</text>
+
+    <!-- Level 3: D3, C4, C8, C10, C14, C17 -->
+    <rect x="36" y="213" width="106" height="33" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.2"/>
+    <text x="89" y="226" text-anchor="middle" font-size="7.8" fill="#64748b">T3 not called</text>
+    <text x="89" y="238" text-anchor="middle" font-size="7.6" fill="#64748b">11400 &gt; 10600</text>
+
+    <rect x="150" y="213" width="100" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="200" y="226" text-anchor="middle" font-size="8.2" font-weight="700">Call 4: S3 (R4)</text>
+    <text x="200" y="238" text-anchor="middle" font-size="7.8">L=8500, P=5</text>
+
+    <rect x="295" y="213" width="100" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="345" y="226" text-anchor="middle" font-size="8.2" font-weight="700">Call 8: T3 (R4)</text>
+    <text x="345" y="238" text-anchor="middle" font-size="7.8">L=7800, P=13</text>
+
+    <rect x="418" y="213" width="96" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="466" y="226" text-anchor="middle" font-size="8.2" font-weight="700">Call 10: S3 (R4)</text>
+    <text x="466" y="238" text-anchor="middle" font-size="7.8">L=4900, P=5</text>
+
+    <rect x="546" y="213" width="96" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="594" y="226" text-anchor="middle" font-size="8.2" font-weight="700">Call 14: T3 (R4)</text>
+    <text x="594" y="238" text-anchor="middle" font-size="7.8">L=2900, P=8</text>
+
+    <rect x="652" y="213" width="94" height="33" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>
+    <text x="699" y="226" text-anchor="middle" font-size="8.2" font-weight="700">Call 17: S3 (R4)</text>
+    <text x="699" y="238" text-anchor="middle" font-size="7.8">L=0, P=0</text>
+
+    <!-- Level 4 (Leaves + Dashed D4, D8) -->
+    <rect x="34" y="287" width="110" height="38" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.2"/>
+    <text x="89" y="302" text-anchor="middle" font-size="7.7" fill="#64748b">T4 not called</text>
+    <text x="89" y="314" text-anchor="middle" font-size="7.5" fill="#64748b">13400 &gt; 10600</text>
+
+    <!-- Call 5 (BEST 1 - Double Circle/Rounded) -->
+    <rect x="163" y="284" width="100" height="44" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <rect x="166" y="287" width="94" height="38" rx="19" fill="none" stroke="#d97706" stroke-width="1"/>
+    <text x="213" y="300" text-anchor="middle" font-size="8" font-weight="700">Call 5: S4 {1}</text>
+    <text x="213" y="311" text-anchor="middle" font-size="7.5">L=8500, P=5</text>
+    <text x="213" y="321" text-anchor="middle" font-size="7.2" font-weight="700" fill="#b45309">★ BEST #1</text>
+
+    <!-- D8 -->
+    <rect x="270" y="287" width="70" height="38" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.2"/>
+    <text x="305" y="302" text-anchor="middle" font-size="7.3" fill="#64748b">T4 pruned</text>
+    <text x="305" y="314" text-anchor="middle" font-size="7.1" fill="#64748b">12700&gt;10600</text>
+
+    <!-- Call 9 (BEST 2) -->
+    <rect x="345" y="284" width="80" height="44" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+    <rect x="348" y="287" width="74" height="38" rx="19" fill="none" stroke="#d97706" stroke-width="1"/>
+    <text x="385" y="300" text-anchor="middle" font-size="7.8" font-weight="700">C9: S4 {2,3}</text>
+    <text x="385" y="311" text-anchor="middle" font-size="7.3">L=7800, P=13</text>
+    <text x="385" y="321" text-anchor="middle" font-size="7.1" font-weight="700" fill="#b45309">★ BEST #2</text>
+
+    <!-- C11 -->
+    <rect x="429" y="287" width="54" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+    <text x="456" y="300" text-anchor="middle" font-size="7.4" font-weight="700">C11: T4</text>
+    <text x="456" y="310" text-anchor="middle" font-size="7.1">{2,4}</text>
+    <text x="456" y="320" text-anchor="middle" font-size="7">9800,P11</text>
+
+    <!-- C12 -->
+    <rect x="487" y="287" width="50" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+    <text x="512" y="300" text-anchor="middle" font-size="7.4" font-weight="700">C12: S4</text>
+    <text x="512" y="310" text-anchor="middle" font-size="7.1">{2}</text>
+    <text x="512" y="320" text-anchor="middle" font-size="7">4900,P5</text>
+
+    <!-- Call 15 (FINAL BEST) -->
+    <rect x="541" y="284" width="74" height="44" rx="22" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+    <rect x="544" y="287" width="68" height="38" rx="19" fill="none" stroke="#15803d" stroke-width="1"/>
+    <text x="578" y="300" text-anchor="middle" font-size="7.7" font-weight="700">C15: T4 {3,4}</text>
+    <text x="578" y="311" text-anchor="middle" font-size="7.2">L=7800, P=14</text>
+    <text x="578" y="321" text-anchor="middle" font-size="7" font-weight="700" fill="#15803d">★ FINAL</text>
+
+    <!-- C16 -->
+    <rect x="618" y="287" width="46" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+    <text x="641" y="300" text-anchor="middle" font-size="7.3" font-weight="700">C16: S4</text>
+    <text x="641" y="310" text-anchor="middle" font-size="7">{3}</text>
+    <text x="641" y="320" text-anchor="middle" font-size="6.9">2900,P8</text>
+
+    <!-- C18 -->
+    <rect x="668" y="287" width="44" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+    <text x="690" y="300" text-anchor="middle" font-size="7.2" font-weight="700">C18: T4</text>
+    <text x="690" y="310" text-anchor="middle" font-size="7">{4}</text>
+    <text x="690" y="320" text-anchor="middle" font-size="6.9">4900,P6</text>
+
+    <!-- C19 -->
+    <rect x="716" y="287" width="40" height="38" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+    <text x="736" y="300" text-anchor="middle" font-size="7.2" font-weight="700">C19:S4</text>
+    <text x="736" y="310" text-anchor="middle" font-size="7">{}</text>
+    <text x="736" y="320" text-anchor="middle" font-size="6.9">0, P0</text>
+  </svg>
+  <div class="diagram-caption">Dashed boxes = pruned TAKE calls exceeding Q<sub>4</sub> = 10,600 L. Double-bordered ovals = nodes where best group changes (Calls 5, 9, 15).</div>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th class="ctr">Call</th><th>Action</th><th>Decision / Leaf</th><th class="num">L</th><th class="num">P</th><th>Note</th>
+      <th class="ctr">Call</th><th>Action</th><th>Decision / Leaf</th><th class="num">L</th><th class="num">P</th><th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="ctr">1</td><td>START</td><td>Req 1 (8500,P5)</td><td class="num">0</td><td class="num">0</td><td>Root</td>
+      <td class="ctr">11</td><td>TAKE 4</td><td>Leaf {2,4}</td><td class="num">9800</td><td class="num">11</td><td>11 &lt; 13</td>
+    </tr>
+    <tr>
+      <td class="ctr">2</td><td>TAKE 1</td><td>Req 2</td><td class="num">8500</td><td class="num">5</td><td>T2 pruned</td>
+      <td class="ctr">12</td><td>SKIP 4</td><td>Leaf {2}</td><td class="num">4900</td><td class="num">5</td><td>5 &lt; 13</td>
+    </tr>
+    <tr>
+      <td class="ctr">3</td><td>SKIP 2</td><td>Req 3</td><td class="num">8500</td><td class="num">5</td><td>T3 pruned</td>
+      <td class="ctr">13</td><td>SKIP 2</td><td>Req 3</td><td class="num">0</td><td class="num">0</td><td>—</td>
+    </tr>
+    <tr>
+      <td class="ctr">4</td><td>SKIP 3</td><td>Req 4</td><td class="num">8500</td><td class="num">5</td><td>T4 pruned</td>
+      <td class="ctr">14</td><td>TAKE 3</td><td>Req 4</td><td class="num">2900</td><td class="num">8</td><td>—</td>
+    </tr>
+    <tr>
+      <td class="ctr" style="background:#fef3c7"><strong>5</strong></td><td style="background:#fef3c7">SKIP 4</td><td style="background:#fef3c7"><strong>Leaf {1}</strong></td><td class="num" style="background:#fef3c7">8500</td><td class="num" style="background:#fef3c7">5</td><td style="background:#fef3c7"><strong>★ BEST #1</strong></td>
+      <td class="ctr" style="background:#dcfce7"><strong>15</strong></td><td style="background:#dcfce7">TAKE 4</td><td style="background:#dcfce7"><strong>Leaf {3,4}</strong></td><td class="num" style="background:#dcfce7">7800</td><td class="num" style="background:#dcfce7">14</td><td style="background:#dcfce7"><strong>★ FINAL</strong></td>
+    </tr>
+    <tr>
+      <td class="ctr">6</td><td>SKIP 1</td><td>Req 2</td><td class="num">0</td><td class="num">0</td><td>—</td>
+      <td class="ctr">16</td><td>SKIP 4</td><td>Leaf {3}</td><td class="num">2900</td><td class="num">8</td><td>8 &lt; 14</td>
+    </tr>
+    <tr>
+      <td class="ctr">7</td><td>TAKE 2</td><td>Req 3</td><td class="num">4900</td><td class="num">5</td><td>—</td>
+      <td class="ctr">17</td><td>SKIP 3</td><td>Req 4</td><td class="num">0</td><td class="num">0</td><td>—</td>
+    </tr>
+    <tr>
+      <td class="ctr">8</td><td>TAKE 3</td><td>Req 4</td><td class="num">7800</td><td class="num">13</td><td>T4 pruned</td>
+      <td class="ctr">18</td><td>TAKE 4</td><td>Leaf {4}</td><td class="num">4900</td><td class="num">6</td><td>6 &lt; 14</td>
+    </tr>
+    <tr>
+      <td class="ctr" style="background:#fef3c7"><strong>9</strong></td><td style="background:#fef3c7">SKIP 4</td><td style="background:#fef3c7"><strong>Leaf {2,3}</strong></td><td class="num" style="background:#fef3c7">7800</td><td class="num" style="background:#fef3c7">13</td><td style="background:#fef3c7"><strong>★ BEST #2</strong></td>
+      <td class="ctr">19</td><td>SKIP 4</td><td>Leaf {}</td><td class="num">0</td><td class="num">0</td><td>0 &lt; 14</td>
+    </tr>
+    <tr>
+      <td class="ctr">10</td><td>SKIP 3</td><td>Req 4</td><td class="num">4900</td><td class="num">5</td><td>—</td>
+      <td colspan="6" style="background:#f1f5f9;font-style:italic">Verified: Program small test calls = 19, Best = {3, 4} (7800 L, P=14)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== PART 4: W4 & H4 ==================== -->
+<div class="section-break"></div>
+<h2>Part 4: Written Answers (W4) &amp; By-Hand Task (H4)</h2>
+<div class="info-strip">
+  <strong>Parameters:</strong> R = 14, C = 17, SM = 6, DIR = 5 (<code>W S E N</code>), KW = 2, KB = 3 &nbsp;|&nbsp;
+  Cells = 238, Rocks = 3, Non-rock = 235, Sinks = 7 (A–G), Storm at (2,6) P = 75 mm
+</div>
+
+<h3>W4.1 — Why <code>findSink</code> Always Terminates &amp; Equal-Height Infinite Loop</h3>
+<p>Every recursive step moves to a strictly lower neighbour (<span class="math">h[r'][c'] &lt; h[r][c]</span>). Since heights are finite integers and strictly decrease on every step, no cell can ever be revisited; any path reaches a sink or well in at most <span class="math">R×C − 1 = 237</span> steps. If equal-height flow (<span class="math">≤</span>) were allowed, a 1×2 flat map <code>[50] [50]</code> would flow <code>[ &gt; ] [ &lt; ]</code>, bouncing <code>(0,0) → (0,1) → (0,0) → ...</code> forever until stack overflow.</p>
+
+<h3>W4.2 — Formula for Calls with Memory</h3>
+<div class="math-block">
+  calls with memory = (non-rock cells) + (non-rock cells that are not sinks)
+</div>
+<p><strong>Proof:</strong> The outer loop makes 1 top-level call to <code>findSinkMemo</code> for every non-rock cell. Because each cell caches its result the first time its body executes, each non-rock cell performs its transition at most once: a sink/well makes 0 recursive calls, while every non-sink non-rock cell makes exactly 1 recursive call to its downhill neighbour (counted even if cached).
+<strong>Check (ID 600757):</strong> Non-rock = <span class="math">14×17 − 3 = 235</span>; Sinks = 7 (5 natural + 2 wells); Non-sinks = <span class="math">235 − 7 = 228</span>; <span class="math">235 + 228 = <strong>463</strong></span> (matches <code>output1.txt</code> exactly; H4 5×5 map: <span class="math">25 + 24 = <strong>49</strong></span>).</p>
+
+<h3>W4.3 — Why Smoothing Must Use a Second Array</h3>
+<p>Each cell's smoothed height must average the <em>old</em> heights of itself and its neighbours. Overwriting in place contaminates subsequent neighbours with newly updated values. <strong>1×4 Example <code>[0, 0, 0, 100]</code>:</strong>
+  Correct (with <code>tmp</code>): <code>tmp[0]=0, tmp[1]=0, tmp[2]=33, tmp[3]=(0+100)/2=50</code> → <strong><code>[0, 0, 33, 50]</code></strong>.
+  Wrong (in-place): after overwriting <code>h[2]=33</code>, <code>h[3]=(33+100)/2=66</code> → <strong><code>[0, 0, 33, 66]</code></strong> (wrong!).</p>
+
+<h3>W4.4 — Water Per Cell by Basin &amp; Optimal New Well Location</h3>
+<div class="two-col">
+  <div>
+    <table class="compact-table">
+      <thead>
+        <tr><th class="ctr">Basin</th><th class="ctr">Sink</th><th>Kind</th><th class="num">Cells</th><th class="num">Water (L)</th><th class="num">L/Cell</th></tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-green"><td class="ctr"><strong>A</strong></td><td class="ctr">(0,10)</td><td>NATURAL</td><td class="num">118</td><td class="num">879,000</td><td class="num"><strong>7,449</strong></td></tr>
+        <tr><td class="ctr"><strong>G</strong></td><td class="ctr">(9,4)</td><td>WELL</td><td class="num">3</td><td class="num">15,000</td><td class="num">5,000</td></tr>
+        <tr><td class="ctr"><strong>B</strong></td><td class="ctr">(7,10)</td><td>NATURAL</td><td class="num">35</td><td class="num">123,000</td><td class="num">3,514</td></tr>
+        <tr><td class="ctr"><strong>F</strong></td><td class="ctr">(10,3)</td><td>NATURAL</td><td class="num">14</td><td class="num">27,000</td><td class="num">1,928</td></tr>
+        <tr><td class="ctr"><strong>E</strong></td><td class="ctr">(12,4)</td><td>NATURAL</td><td class="num">27</td><td class="num">35,400</td><td class="num">1,311</td></tr>
+        <tr><td class="ctr"><strong>C</strong></td><td class="ctr">(8,11)</td><td>NATURAL</td><td class="num">35</td><td class="num">3,000</td><td class="num">85</td></tr>
+        <tr><td class="ctr"><strong>D</strong></td><td class="ctr">(11,12)</td><td>WELL</td><td class="num">3</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size:8.9pt;">
+    <p><strong>Highest water/cell:</strong> <strong>Basin A (7,449 L/cell)</strong>, directly under storm center (2,6) with P = 75 mm.</p>
+    <p><strong>Best location for 1 new well: <code>(1, 9)</code></strong> (or <code>(1, 10)</code>) in Basin A. Nearly all peak runoff from rows 0–6, cols 0–9 funnels eastward along Row 1 (<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;&gt;^</code>) toward boundary sink (0,10); placing a well at <code>(1, 9)</code> intercepts the storm runoff cleanly. Digging in dry Basin C (only 3,000 L across 35 cells) would produce an empty well like Well D (0 L); instead, capture at <code>(1, 9)</code> and pipe water to Basin C.</p>
+  </div>
+</div>
+
+<!-- ==================== H4 ==================== -->
+<div class="section-break"></div>
+<h3>H4 — Water Flow Trace on Top-Left 5×5 Corner of My Height Map (DIR = 5: W S E N)</h3>
+
+<div class="two-col" style="margin-bottom:6px;">
+  <div>
+<pre style="margin:0;">Top-Left 5x5 Heights (No Wells/Rocks):
+      c0   c1   c2   c3   c4
+r0:  366  356  354  350  336
+r1:  355  348  343  339  330
+r2:  375  362  358  354  347
+r3:  388  381  371  372  371
+r4:  406  393  392  392  394</pre>
+  </div>
+  <div>
+<pre style="margin:0;">Flow Map (5x5):      Basin Map (5x5):
+v v v &gt; v            A A A A A
+&gt; &gt; &gt; &gt; o            A A A A A
+^ ^ ^ ^ ^            A A A A A
+^ ^ ^ ^ ^            A A A A A
+^ ^ ^ ^ ^            A A A A A
+Basin A: Sink (1,4), h=330, NATURAL, 25 cells
+Calls: memo=49, no-memo=110 (TESTMAP verified)</pre>
+  </div>
+</div>
+
+<table class="compact-table">
+  <thead>
+    <tr>
+      <th class="ctr">#</th><th class="ctr">Cell</th><th class="num">H</th><th>Neighbours (W, S, E, N)</th><th>Lowest Strictly Lower</th><th class="ctr">Dir</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="ctr">1</td><td class="ctr">(0,0)</td><td class="num">366</td><td><code>W:-, S:355, E:356, N:-</code></td><td>S (1,0) = 355</td><td class="ctr"><code>v</code></td></tr>
+    <tr><td class="ctr">2</td><td class="ctr">(0,1)</td><td class="num">356</td><td><code>W:366, S:348, E:354, N:-</code></td><td>S (1,1) = 348</td><td class="ctr"><code>v</code></td></tr>
+    <tr><td class="ctr">3</td><td class="ctr">(0,2)</td><td class="num">354</td><td><code>W:356, S:343, E:350, N:-</code></td><td>S (1,2) = 343</td><td class="ctr"><code>v</code></td></tr>
+    <tr><td class="ctr">4</td><td class="ctr">(0,3)</td><td class="num">350</td><td><code>W:354, S:339, E:336, N:-</code></td><td>E (0,4) = 336</td><td class="ctr"><code>&gt;</code></td></tr>
+    <tr><td class="ctr">5</td><td class="ctr">(0,4)</td><td class="num">336</td><td><code>W:350, S:330, E:-, N:-</code></td><td>S (1,4) = 330</td><td class="ctr"><code>v</code></td></tr>
+    <tr><td class="ctr">6</td><td class="ctr">(1,0)</td><td class="num">355</td><td><code>W:-, S:375, E:348, N:366</code></td><td>E (1,1) = 348</td><td class="ctr"><code>&gt;</code></td></tr>
+    <tr><td class="ctr">7</td><td class="ctr">(1,1)</td><td class="num">348</td><td><code>W:355, S:362, E:343, N:356</code></td><td>E (1,2) = 343</td><td class="ctr"><code>&gt;</code></td></tr>
+    <tr><td class="ctr">8</td><td class="ctr">(1,2)</td><td class="num">343</td><td><code>W:348, S:358, E:339, N:354</code></td><td>E (1,3) = 339</td><td class="ctr"><code>&gt;</code></td></tr>
+    <tr><td class="ctr">9</td><td class="ctr">(1,3)</td><td class="num">339</td><td><code>W:343, S:354, E:330, N:350</code></td><td>E (1,4) = 330</td><td class="ctr"><code>&gt;</code></td></tr>
+    <tr class="highlight-green"><td class="ctr">10</td><td class="ctr">(1,4)</td><td class="num">330</td><td><code>W:339, S:347, E:-, N:336</code></td><td><strong>None (Sink A)</strong></td><td class="ctr"><code>o</code></td></tr>
+    <tr><td class="ctr">11</td><td class="ctr">(2,0)</td><td class="num">375</td><td><code>W:-, S:388, E:362, N:355</code></td><td>N (1,0) = 355</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">12</td><td class="ctr">(2,1)</td><td class="num">362</td><td><code>W:375, S:381, E:358, N:348</code></td><td>N (1,1) = 348</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">13</td><td class="ctr">(2,2)</td><td class="num">358</td><td><code>W:362, S:371, E:354, N:343</code></td><td>N (1,2) = 343</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">14</td><td class="ctr">(2,3)</td><td class="num">354</td><td><code>W:358, S:372, E:347, N:339</code></td><td>N (1,3) = 339</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">15</td><td class="ctr">(2,4)</td><td class="num">347</td><td><code>W:354, S:371, E:-, N:330</code></td><td>N (1,4) = 330</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">16</td><td class="ctr">(3,0)</td><td class="num">388</td><td><code>W:-, S:406, E:381, N:375</code></td><td>N (2,0) = 375</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">17</td><td class="ctr">(3,1)</td><td class="num">381</td><td><code>W:388, S:393, E:371, N:362</code></td><td>N (2,1) = 362</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">18</td><td class="ctr">(3,2)</td><td class="num">371</td><td><code>W:381, S:392, E:372, N:358</code></td><td>N (2,2) = 358</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">19</td><td class="ctr">(3,3)</td><td class="num">372</td><td><code>W:371, S:392, E:371, N:354</code></td><td>N (2,3) = 354</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">20</td><td class="ctr">(3,4)</td><td class="num">371</td><td><code>W:372, S:394, E:-, N:347</code></td><td>N (2,4) = 347</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">21</td><td class="ctr">(4,0)</td><td class="num">406</td><td><code>W:-, S:-, E:393, N:388</code></td><td>N (3,0) = 388</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">22</td><td class="ctr">(4,1)</td><td class="num">393</td><td><code>W:406, S:-, E:392, N:381</code></td><td>N (3,1) = 381</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">23</td><td class="ctr">(4,2)</td><td class="num">392</td><td><code>W:393, S:-, E:392, N:371</code></td><td>N (3,2) = 371</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">24</td><td class="ctr">(4,3)</td><td class="num">392</td><td><code>W:392, S:-, E:394, N:372</code></td><td>N (3,3) = 372</td><td class="ctr"><code>^</code></td></tr>
+    <tr><td class="ctr">25</td><td class="ctr">(4,4)</td><td class="num">394</td><td><code>W:392, S:-, E:-, N:371</code></td><td>N (3,4) = 371</td><td class="ctr"><code>^</code></td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PART 5: W5 & H5 ==================== -->
+<div class="section-break"></div>
+<h2>Part 5: Written Answers (W5) &amp; By-Hand Tasks (H5)</h2>
+<div class="info-strip">
+  <strong>Parameters:</strong> NR = 7 (Reservoirs A–G), K = 23 &nbsp;|&nbsp; Pipes (8): <code>AB AG BC BD CF DE DG EF</code> &nbsp;|&nbsp;
+  Pipe plans = 19 (det calls = 1237, groups = 28)
+</div>
+
+<h3>W5.1 — Why A<sup>2</sup>[i][i] Equals the Number of Pipes at Reservoir i</h3>
+<p>By matrix multiplication, <span class="math">A<sup>2</sup>[i][i] = ∑<sub>j=0..NR−1</sub> A[i][j] · A[j][i]</span>. Because the pipe network is undirected, <span class="math">A</span> is symmetric (<span class="math">A[j][i] = A[i][j]</span>) with 0/1 entries: each pipe (i, j) contributes <span class="math">1×1 = 1</span> (the 2-step walk <span class="math">i → j → i</span>) and non-pipes contribute <span class="math">0×0 = 0</span>. Hence <span class="math">A<sup>2</sup>[i][i] = ∑<sub>j</sub> A[i][j] = deg(i)</span>, the exact number of pipes connected to reservoir i.</p>
+
+<h3>W5.2 — Formula for <code>det</code> Calls &amp; Feasibility for 20 Reservoirs</h3>
+<div class="two-col">
+  <div>
+    <p>Expanding along row 0 for every column gives the recurrence <span class="math">C(1) = 1</span>, <span class="math">C(s) = 1 + s·C(s − 1)</span>, or <span class="math">C(s) = ∑<sub>k=1..s</sub> (s! / k!) ≈ (e − 1)·s!</span>.</p>
+    <p><strong>For 20 reservoirs (s = 19):</strong> <span class="math">C(19) = <strong>209,020,565,553,572,000</strong> ≈ <strong>2.09 × 10<sup>17</sup> calls</strong></span>. Even at 10<sup>9</sup> calls/sec, this takes <strong>&gt; 6.6 years</strong> — completely infeasible! Gaussian elimination computes the same determinant in <span class="math">O(s<sup>3</sup>)</span> time.</p>
+  </div>
+  <div>
+    <table class="compact-table">
+      <thead><tr><th class="ctr">Size s</th><th>1 + s · C(s−1)</th><th class="num">C(s)</th></tr></thead>
+      <tbody>
+        <tr><td class="ctr">1</td><td>1</td><td class="num">1</td></tr>
+        <tr><td class="ctr">2</td><td>1 + 2(1)</td><td class="num">3</td></tr>
+        <tr><td class="ctr">3</td><td>1 + 3(3)</td><td class="num">10</td></tr>
+        <tr><td class="ctr">4</td><td>1 + 4(10)</td><td class="num">41</td></tr>
+        <tr><td class="ctr">5</td><td>1 + 5(41)</td><td class="num">206</td></tr>
+        <tr class="highlight-green"><td class="ctr"><strong>6</strong></td><td>1 + 6(206)</td><td class="num"><strong>1,237</strong> (matches!)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h3>W5.3 — Digits in Walk Count for K = 23 &amp; Why Modulo 1,000,003</h3>
+<p>At each of <span class="math">K = 23</span> steps, a walk has at most <span class="math">NR − 1 = 6</span> outgoing choices: <span class="math">6<sup>23</sup> = 789,730,223,053,602,816 ≈ 7.90 × 10<sup>17</sup></span> (<strong>up to 18 digits</strong>; for our sparse network the true largest entry in <span class="math">A<sup>23</sup></span> is <code>139,334,681</code>, 9 digits, while denser networks/larger K easily exceed 25 digits). Multiplying unreduced walk counts overflows 64-bit <code>long long</code> (max ~9.22 × 10<sup>18</sup>). Reducing <code>% 1000003</code> keeps every entry ≤ 1,000,002 so products stay ≤ 10<sup>12</sup> without overflow.</p>
+
+<h3>W5.4 — Method 2 for 20 Reservoirs &amp; 60 Pipes</h3>
+<p>Method 2 checks every subset of <span class="math">NR − 1 = 19</span> pipes out of 60: <span class="math">C(60, 19) = <strong>2,044,802,197,953,900</strong> ≈ <strong>2.04 × 10<sup>15</sup> groups</strong></span>. While ~100× smaller than naive cofactor <code>det</code> (2.09 × 10<sup>17</sup>), both exponential/factorial methods are impractical for large networks; Kirchhoff via Gaussian elimination (<span class="math">O(NR<sup>3</sup>)</span>) solves it in microseconds.</p>
+
+<div class="section-break"></div>
+<h3>H5(a) — Subnetwork {A, B, C, D}: Pipe Plans &amp; 3×3 Determinant by Hand</h3>
+<div class="two-col-h5">
+  <div>
+    <p><strong>Pipes inside {A, B, C, D}:</strong> <code>AB</code>, <code>BC</code>, <code>BD</code> (3 pipes). Since we need 4 − 1 = 3 pipes and these 3 already form a connected star tree centered at B, there is <strong>exactly 1 pipe plan</strong>:</p>
+    <div class="diagram-box" style="padding:6px;margin:4px 0;">
+      <svg viewBox="0 0 260 110" width="230" height="98" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <line x1="100" y1="22" x2="100" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <line x1="100" y1="55" x2="175" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <line x1="100" y1="55" x2="100" y2="88" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="100" cy="20" r="13" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="100" y="24" text-anchor="middle" font-size="11" font-weight="700">A</text>
+        <circle cx="100" cy="55" r="13" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/><text x="100" y="59" text-anchor="middle" font-size="11" font-weight="700">B</text>
+        <circle cx="178" cy="55" r="13" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="178" y="59" text-anchor="middle" font-size="11" font-weight="700">C</text>
+        <circle cx="100" cy="90" r="13" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><text x="100" y="94" text-anchor="middle" font-size="11" font-weight="700">D</text>
+      </svg>
+    </div>
+  </div>
+  <div>
+    <p><strong>Laplacian L &amp; Minor M (remove row/col D):</strong> Degrees: deg(A)=1, deg(B)=3, deg(C)=1, deg(D)=1.</p>
+    <div class="matrix-row" style="margin:4px 0;">
+      <span>L =</span>
+      <table class="mat">
+        <tr><td>1</td><td>−1</td><td>0</td><td>0</td></tr>
+        <tr><td>−1</td><td>3</td><td>−1</td><td>−1</td></tr>
+        <tr><td>0</td><td>−1</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>−1</td><td>0</td><td>1</td></tr>
+      </table>
+      <span>→ M =</span>
+      <table class="mat">
+        <tr><td>1</td><td>−1</td><td>0</td></tr>
+        <tr><td>−1</td><td>3</td><td>−1</td></tr>
+        <tr><td>0</td><td>−1</td><td>1</td></tr>
+      </table>
+    </div>
+    <div class="matrix-row" style="margin:6px 0;font-size:9.3pt;">
+      <span>det(M) = 1</span>
+      <table class="det"><tr><td>3</td><td>−1</td></tr><tr><td>−1</td><td>1</td></tr></table>
+      <span>− (−1)</span>
+      <table class="det"><tr><td>−1</td><td>−1</td></tr><tr><td>0</td><td>1</td></tr></table>
+      <span>+ 0</span>
+      <table class="det"><tr><td>−1</td><td>3</td></tr><tr><td>0</td><td>−1</td></tr></table>
+    </div>
+    <p style="font-size:9pt;margin:2px 0;">= 1(3 − 1) + 1(−1 − 0) + 0 = 2 − 1 = <strong>1</strong>. Verified with <code>TESTPIPES 4 3</code>: Kirchhoff = 1 (det calls = 10), Groups = 1.</p>
+  </div>
+</div>
+
+<h3>H5(b) — First Row of A<sup>2</sup> by Hand (Full 7×7 Matrix A)</h3>
+<p>Row 0 (Reservoir A) = <code>[0, 1, 0, 0, 0, 0, 1]</code> (pipes <code>AB</code> and <code>AG</code>). Since <span class="math">A[0][k] = 1</span> only at <span class="math">k = 1 (B)</span> and <span class="math">k = 6 (G)</span>, <span class="math">A<sup>2</sup>[0][j] = A[1][j] + A[6][j]</span>:</p>
+
+<table class="compact-table">
+  <thead>
+    <tr><th class="ctr">Entry</th><th>Dot Product ∑<sub>k</sub> A[0][k] · A[k][j]</th><th class="num">Value</th><th class="ctr">Entry</th><th>Dot Product ∑<sub>k</sub> A[0][k] · A[k][j]</th><th class="num">Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="ctr">A<sup>2</sup>[A][A]</td><td>0(0)+1(1)+0(0)+0(0)+0(0)+0(0)+1(1) = 1+1</td><td class="num"><strong>2</strong></td>
+        <td class="ctr">A<sup>2</sup>[A][E]</td><td>0(0)+1(0)+0(0)+0(1)+0(0)+0(1)+1(0) = 0+0</td><td class="num"><strong>0</strong></td></tr>
+    <tr><td class="ctr">A<sup>2</sup>[A][B]</td><td>0(1)+1(0)+0(1)+0(1)+0(0)+0(0)+1(0) = 0+0</td><td class="num"><strong>0</strong></td>
+        <td class="ctr">A<sup>2</sup>[A][F]</td><td>0(0)+1(0)+0(1)+0(0)+0(1)+0(0)+1(0) = 0+0</td><td class="num"><strong>0</strong></td></tr>
+    <tr><td class="ctr">A<sup>2</sup>[A][C]</td><td>0(0)+1(1)+0(0)+0(0)+0(0)+0(1)+1(0) = 1+0</td><td class="num"><strong>1</strong></td>
+        <td class="ctr">A<sup>2</sup>[A][G]</td><td>0(1)+1(0)+0(0)+0(1)+0(0)+0(0)+1(0) = 0+0</td><td class="num"><strong>0</strong></td></tr>
+    <tr><td class="ctr">A<sup>2</sup>[A][D]</td><td>0(0)+1(1)+0(0)+0(0)+0(1)+0(0)+1(1) = 1+1</td><td class="num"><strong>2</strong></td>
+        <td colspan="3" style="background:#dcfce7"><strong>First row of A<sup>2</sup> = [ 2, 0, 1, 2, 0, 0, 0 ]</strong> (A<sup>2</sup>[A][A]=2=deg(A))</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PART 6: W6 & H6 ==================== -->
+<div class="section-break"></div>
+<h2>Part 6: Written Answers (W6) &amp; By-Hand Tasks (H6)</h2>
+<div class="info-strip">
+  <strong>Part 6 Summary:</strong> SMS length = 110 (1 SMS), Hash = 144297549, <code>ROUND TRIP: OK</code>, Delivered = 880,710 L, Cut off = 0, Surplus = 201,690 L, <code>P6 SIGNATURE = 828651452</code>, <code>FINAL = 466360722</code>
+</div>
+
+<h3>W6.1 — Can Run-Length Encoding Ever Make a Row Longer?</h3>
+<p><strong>Answer: NO.</strong> For any maximal run of <span class="math">k ≥ 1</span> identical characters: <span class="math">k = 1</span> encodes to 1 char (count omitted), <span class="math">k = 2</span> encodes to 2 chars (<code>2X</code>), <span class="math">3 ≤ k ≤ 9</span> encodes to 2 chars (&lt; k), and in general <span class="math">k ≥ 2</span> uses <span class="math">⌊log<sub>10</sub> k⌋ + 2 ≤ k</span> characters. Since every run has encoded length ≤ k, the encoded row is always ≤ original length.</p>
+
+<h3>W6.2 — Why Encoding Breaks with Digits in the Map (and Fix)</h3>
+<p><strong>Why it breaks:</strong> The decoder parses digits <code>0</code>–<code>9</code> as repeat counts. If a basin symbol were a digit (e.g. <code>555</code> → <code>35</code>), the decoder reads both <code>3</code> and <code>5</code> as a count of 35 for the next symbol, corrupting the map.
+<strong>Fix:</strong> Use an escape/delimiter character (e.g., backslash <code>\</code> so <code>555</code> encodes as <code>3\5</code> and single <code>5</code> as <code>\5</code>, or separator <code>3:5</code>), making counts and literal symbols 100% unambiguous.</p>
+
+<h3>W6.3 — Fair Inter-Basin Water Transfer &amp; Who Should Pay</h3>
+<p>In Part 6, <strong>Basin A</strong> has 879,000 L (100% for all its mohallas plus <strong>201,690 L</strong> unused surplus), while <strong>Basin C</strong> has 5 mohallas needing 1,110,525 L yet gets only 3,000 L (0%).
+<strong>Fair Transfer Rule:</strong> (1) Compute each basin's surplus (water above 100% local demand) and deficit. (2) Route surplus along the connected Part 5 pipe spanning tree from donor basins (Basin A) to deficit basins (C, E, F, B), supplying Hospitals/Schools first and then lifting lowest-percentage deficit basins via Policy B proportional sharing without draining donors below their own needs.
+<strong>Who Should Pay:</strong> The <strong>City / Provincial Government</strong> (public water utility budget) funded through a <strong>progressive water tariff</strong>—charging higher rates to large commercial farms and high-volume users while subsidizing drinking water, schools, and hospitals—because clean water is a basic human right and no neighbourhood chooses where rain falls.</p>
+
+<h3>H6(a) — Encoding &amp; Decoding Two Rows of My Basin Map by Hand (C = 17)</h3>
+<div class="two-col">
+  <div style="border:1px solid #cbd5e1;border-radius:4px;padding:7px 9px;background:#f8fafc;font-size:8.9pt;">
+    <strong>Row 8:</strong> <code>FFFFGBBBBBBCCCCCC</code> (17 chars)<br/>
+    • <strong>Encode:</strong> <code>FFFF</code>→<code>4F</code>, <code>G</code>→<code>G</code>, <code>BBBBBB</code>→<code>6B</code>, <code>CCCCCC</code>→<code>6C</code><br/>
+    • <strong>Result:</strong> <code><strong>4FG6B6C</strong></code> (7 chars — saved 10)<br/>
+    • <strong>Decode:</strong> <code>4F</code>→4×F, <code>G</code>→1×G, <code>6B</code>→6×B, <code>6C</code>→6×C → <code>FFFFGBBBBBBCCCCCC</code> (exact match)
+  </div>
+  <div style="border:1px solid #cbd5e1;border-radius:4px;padding:7px 9px;background:#f8fafc;font-size:8.9pt;">
+    <strong>Row 9:</strong> <code>FFFFGGBBBBBCCCCC#</code> (17 chars)<br/>
+    • <strong>Encode:</strong> <code>FFFF</code>→<code>4F</code>, <code>GG</code>→<code>2G</code>, <code>BBBBB</code>→<code>5B</code>, <code>CCCCC</code>→<code>5C</code>, <code>#</code>→<code>#</code><br/>
+    • <strong>Result:</strong> <code><strong>4F2G5B5C#</strong></code> (9 chars — saved 8)<br/>
+    • <strong>Decode:</strong> <code>4F</code>→4×F, <code>2G</code>→2×G, <code>5B</code>→5×B, <code>5C</code>→5×C, <code>#</code>→1×# → <code>FFFFGGBBBBBCCCCC#</code> (exact match)
+  </div>
+</div>
+<p style="font-size:8.7pt;margin-top:4px;">Both match SMS substring <code>.../4FG6B6C/4F2G5B5C#/...</code> in <code>runs/output1.txt</code>.</p>
+
+<!-- ==================== H6(b) ==================== -->
+<div class="section-break"></div>
+<h3>H6(b) — Complete Program Structure Chart (<code>KAREZ_600757.cpp</code>)</h3>
+
+<div class="diagram-box" style="padding:6px;">
+  <svg viewBox="0 0 760 445" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+      </marker>
+    </defs>
+
+    <!-- Top Core Row: main -> runControlRoom -> executeCommand -->
+    <rect x="330" y="6" width="100" height="24" rx="4" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.3"/>
+    <text x="380" y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">main</text>
+    <line x1="380" y1="30" x2="380" y2="45" stroke="#334155" stroke-width="1.3" marker-end="url(#ar3)"/>
+
+    <rect x="305" y="46" width="150" height="25" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.3"/>
+    <text x="380" y="62" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">runControlRoom</text>
+
+    <!-- Control room helpers left & right -->
+    <line x1="305" y1="58" x2="225" y2="58" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <rect x="18" y="45" width="206" height="26" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>
+    <text x="121" y="61" text-anchor="middle" font-size="8.2" fill="#0f172a">splitWords | strToUpper | getCommandCode→strCmp</text>
+
+    <line x1="455" y1="58" x2="535" y2="58" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <rect x="536" y="45" width="206" height="26" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.1"/>
+    <text x="639" y="61" text-anchor="middle" font-size="8.2" fill="#0f172a">printHelp | textToInt→strLen | runAllOrSign→addSig</text>
+
+    <!-- runControlRoom -> executeCommand -->
+    <line x1="380" y1="71" x2="380" y2="87" stroke="#334155" stroke-width="1.3" marker-end="url(#ar3)"/>
+    <rect x="295" y="88" width="170" height="25" rx="4" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.4"/>
+    <text x="380" y="104" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">executeCommand</text>
+
+    <!-- Bus line from executeCommand to 8 module columns -->
+    <line x1="380" y1="113" x2="380" y2="127" stroke="#334155" stroke-width="1.3"/>
+    <line x1="48" y1="127" x2="712" y2="127" stroke="#334155" stroke-width="1.3"/>
+
+    <!-- Drops to 8 boxes (P0, P1, P2, P3, P4, P5, P6, FIND/TEST) -->
+    <!-- x centers: 48, 138, 232, 326, 422, 518, 616, 712 -->
+    <line x1="48" y1="127" x2="48" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="138" y1="127" x2="138" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="232" y1="127" x2="232" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="326" y1="127" x2="326" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="422" y1="127" x2="422" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="518" y1="127" x2="518" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="616" y1="127" x2="616" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+    <line x1="712" y1="127" x2="712" y2="142" stroke="#334155" stroke-width="1.2" marker-end="url(#ar3)"/>
+
+    <!-- Column 1: Part 0 -->
+    <rect x="8" y="143" width="80" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="48" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart0</text>
+    <line x1="48" y1="167" x2="48" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="8" y="185" width="80" height="44" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="48" y="201" text-anchor="middle" font-size="7.6">computeParams</text>
+    <text x="48" y="216" text-anchor="middle" font-size="7.6">addSig</text>
+
+    <!-- Column 2: Part 1 -->
+    <rect x="96" y="143" width="84" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="138" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart1</text>
+    <line x1="138" y1="167" x2="138" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="94" y="185" width="88" height="72" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="138" y="200" text-anchor="middle" font-size="7.5">computeParams</text>
+    <text x="138" y="213" text-anchor="middle" font-size="7.5" font-weight="700">generateMohallas</text>
+    <text x="138" y="226" text-anchor="middle" font-size="7.5">computeSigP1</text>
+    <text x="138" y="239" text-anchor="middle" font-size="7.5">printPart1</text>
+    <text x="138" y="252" text-anchor="middle" font-size="7.3" fill="#475569">→typeToNum, addSig</text>
+    <line x1="138" y1="257" x2="138" y2="274" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="94" y="275" width="88" height="60" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1"/>
+    <text x="138" y="289" text-anchor="middle" font-size="7.3">startPart → nextRandom</text>
+    <text x="138" y="302" text-anchor="middle" font-size="7.3">rnd → nextRandom</text>
+    <text x="138" y="315" text-anchor="middle" font-size="7.3">codeExists → strCmp</text>
+    <text x="138" y="328" text-anchor="middle" font-size="7.3">strCopy</text>
+
+    <!-- Column 3: Part 2 -->
+    <rect x="188" y="143" width="88" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="232" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart2</text>
+    <line x1="232" y1="167" x2="232" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="187" y="185" width="90" height="148" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="232" y="199" text-anchor="middle" font-size="7.4">computeParams</text>
+    <text x="232" y="211" text-anchor="middle" font-size="7.4">generateMohallas</text>
+    <text x="232" y="223" text-anchor="middle" font-size="7.4">sortPolicyAOrder</text>
+    <text x="232" y="234" text-anchor="middle" font-size="6.4" fill="#475569">→comesBeforeA→typeToNum</text>
+    <text x="232" y="246" text-anchor="middle" font-size="7.4">computePolicyA</text>
+    <text x="232" y="258" text-anchor="middle" font-size="7.2">applyLargestRemainder</text>
+    <text x="232" y="270" text-anchor="middle" font-size="7.4">computePolicyC→ALR</text>
+    <text x="232" y="282" text-anchor="middle" font-size="7.4">computeMeasures</text>
+    <text x="232" y="294" text-anchor="middle" font-size="7.4">sortDemandsAsc</text>
+    <text x="232" y="306" text-anchor="middle" font-size="7.4">binaryCountLE</text>
+    <text x="232" y="318" text-anchor="middle" font-size="7.2">linearCountLE | printPart2</text>
+    <text x="232" y="329" text-anchor="middle" font-size="7.4">addSig</text>
+
+    <!-- Column 4: Part 3 -->
+    <rect x="284" y="143" width="84" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="326" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart3</text>
+    <line x1="326" y1="167" x2="326" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="282" y="185" width="88" height="106" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="326" y="200" text-anchor="middle" font-size="7.5">computeParams</text>
+    <text x="326" y="213" text-anchor="middle" font-size="7.5">generateTanker</text>
+    <text x="326" y="224" text-anchor="middle" font-size="7" fill="#475569">→startPart, rnd</text>
+    <text x="326" y="238" text-anchor="middle" font-size="7.5" font-weight="700" fill="#15803d">tankerV1 (rec)</text>
+    <text x="326" y="251" text-anchor="middle" font-size="7.5" font-weight="700" fill="#15803d">tankerV2 (rec)</text>
+    <text x="326" y="264" text-anchor="middle" font-size="7.5" font-weight="700" fill="#15803d">tankerV3 (rec)</text>
+    <text x="326" y="278" text-anchor="middle" font-size="7.4">addSig | printPart3</text>
+    <line x1="326" y1="291" x2="326" y2="308" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="282" y="309" width="88" height="24" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+    <text x="326" y="324" text-anchor="middle" font-size="7.5" font-weight="700">updateBestTanker</text>
+
+    <!-- Column 5: Part 4 -->
+    <rect x="378" y="143" width="88" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="422" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart4</text>
+    <line x1="422" y1="167" x2="422" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="376" y="185" width="92" height="92" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="422" y="199" text-anchor="middle" font-size="7.4">computeParams</text>
+    <text x="422" y="212" text-anchor="middle" font-size="7.4" font-weight="700">generateValleyMap</text>
+    <text x="422" y="223" text-anchor="middle" font-size="6.4" fill="#475569">→startPart,rnd,smooth,myAbs</text>
+    <text x="422" y="236" text-anchor="middle" font-size="7.4" font-weight="700">buildBasins</text>
+    <text x="422" y="249" text-anchor="middle" font-size="7.4">computeSigP4→addSig</text>
+    <text x="422" y="262" text-anchor="middle" font-size="7.4">printHeightAndFlow</text>
+    <text x="422" y="273" text-anchor="middle" font-size="7.4">printBasinSummary</text>
+    <line x1="422" y1="277" x2="422" y2="294" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="376" y="295" width="92" height="58" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+    <text x="422" y="309" text-anchor="middle" font-size="7.3">computeFlowMap→getDir</text>
+    <text x="422" y="322" text-anchor="middle" font-size="7.3">sortSinks</text>
+    <text x="422" y="335" text-anchor="middle" font-size="7.3" font-weight="700" fill="#15803d">findSinkMemo (rec)</text>
+    <text x="422" y="347" text-anchor="middle" font-size="7.3" font-weight="700" fill="#15803d">findSinkNoMemo (rec)</text>
+
+    <!-- Column 6: Part 5 -->
+    <rect x="474" y="143" width="88" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="518" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart5</text>
+    <line x1="518" y1="167" x2="518" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="473" y="185" width="92" height="104" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="519" y="199" text-anchor="middle" font-size="7.4">computeParams</text>
+    <text x="519" y="212" text-anchor="middle" font-size="7.4">generatePipes</text>
+    <text x="519" y="223" text-anchor="middle" font-size="7" fill="#475569">→startPart, rnd</text>
+    <text x="519" y="236" text-anchor="middle" font-size="7.4">matMulMod</text>
+    <text x="519" y="249" text-anchor="middle" font-size="7.4" font-weight="700" fill="#15803d">powerMatrixRec (rec)</text>
+    <text x="519" y="262" text-anchor="middle" font-size="7.4">computeKirchhoffPlans</text>
+    <text x="519" y="275" text-anchor="middle" font-size="7.4" font-weight="700" fill="#15803d">countPlansRec (rec)</text>
+    <text x="519" y="286" text-anchor="middle" font-size="7.4">addSig | printPart5</text>
+    <line x1="519" y1="289" x2="519" y2="306" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="473" y="307" width="92" height="44" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+    <text x="519" y="321" text-anchor="middle" font-size="7.4" font-weight="700" fill="#15803d">detRec (rec)</text>
+    <text x="519" y="334" text-anchor="middle" font-size="7.4" font-weight="700" fill="#15803d">visitResRec (rec)</text>
+    <text x="519" y="346" text-anchor="middle" font-size="7" fill="#475569">+ matMulMod</text>
+
+    <!-- Column 7: Part 6 -->
+    <rect x="572" y="143" width="88" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="616" y="159" text-anchor="middle" font-size="8.6" font-weight="700">runPart6</text>
+    <line x1="616" y1="167" x2="616" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="571" y="185" width="90" height="132" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="616" y="199" text-anchor="middle" font-size="7.4">computeParams</text>
+    <text x="616" y="212" text-anchor="middle" font-size="7.4">generateMohallas</text>
+    <text x="616" y="225" text-anchor="middle" font-size="7.4">generateValleyMap</text>
+    <text x="616" y="238" text-anchor="middle" font-size="7.4">buildBasins</text>
+    <text x="616" y="251" text-anchor="middle" font-size="7.2">encodeRLE→appendDig</text>
+    <text x="616" y="264" text-anchor="middle" font-size="7.4">decodeAndVerifyRLE</text>
+    <text x="616" y="277" text-anchor="middle" font-size="7.4">computeBasinSupply</text>
+    <text x="616" y="288" text-anchor="middle" font-size="6.8" fill="#475569">→applyLargestRem</text>
+    <text x="616" y="301" text-anchor="middle" font-size="7.2">computeSigP6→addSig</text>
+    <text x="616" y="313" text-anchor="middle" font-size="7.2">printPart6</text>
+
+    <!-- Column 8: FIND / TESTMAP / TESTPIPES -->
+    <rect x="668" y="143" width="88" height="24" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.3"/>
+    <text x="712" y="159" text-anchor="middle" font-size="8.1" font-weight="700">FIND / TEST*</text>
+    <line x1="712" y1="167" x2="712" y2="184" stroke="#334155" stroke-width="1.1" marker-end="url(#ar3)"/>
+    <rect x="667" y="185" width="90" height="132" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1"/>
+    <text x="712" y="199" text-anchor="middle" font-size="7.4" font-weight="700">runFindCommand</text>
+    <text x="712" y="210" text-anchor="middle" font-size="6.7" fill="#475569">→Params,Mohallas,str*</text>
+    <text x="712" y="229" text-anchor="middle" font-size="7.4" font-weight="700">handleTestMap</text>
+    <text x="712" y="240" text-anchor="middle" font-size="6.7" fill="#475569">→split,textToSignedInt</text>
+    <text x="712" y="251" text-anchor="middle" font-size="6.7" fill="#475569">→buildBasins, print*</text>
+    <text x="712" y="270" text-anchor="middle" font-size="7.4" font-weight="700">handleTestPipes</text>
+    <text x="712" y="281" text-anchor="middle" font-size="6.7" fill="#475569">→split, strToUpper</text>
+    <text x="712" y="292" text-anchor="middle" font-size="6.7" fill="#475569">→Kirchhoff,countPlans</text>
+
+    <!-- Legend bar at bottom -->
+    <rect x="18" y="372" width="724" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+    <text x="380" y="388" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Shared Low-Level Utilities Called Across Modules</text>
+    <text x="380" y="402" text-anchor="middle" font-size="7.8" fill="#334155">RNG: startPart, rnd → nextRandom &nbsp;|&nbsp; Text: strLen, strCmp, strCopy, strToUpper, splitWords, textToInt, textToSignedInt</text>
+    <text x="380" y="415" text-anchor="middle" font-size="7.8" fill="#15803d">Recursive Functions (Green): tankerV1, tankerV2, tankerV3, findSinkMemo, findSinkNoMemo, powerMatrixRec, detRec, countPlansRec, visitResRec</text>
+  </svg>
+  <div class="diagram-caption">Complete call hierarchy of all 50+ modular functions in <code>KAREZ_600757.cpp</code> (arrows show caller → callee).</div>
+</div>
+
+<h4>Function-to-Callees Summary Table</h4>
+<table class="ultra-compact">
+  <thead>
+    <tr><th style="width:12%">Module</th><th style="width:28%">Function</th><th style="width:60%">Direct Callees</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Core</strong></td><td><code>main</code> / <code>runControlRoom</code></td><td><code>runControlRoom</code> → <code>splitWords</code>, <code>strToUpper</code>, <code>getCommandCode</code>, <code>executeCommand</code></td></tr>
+    <tr><td><strong>Core</strong></td><td><code>executeCommand</code></td><td><code>printHelp</code>, <code>textToInt</code>, <code>runPart0</code>..<code>runPart6</code>, <code>runFindCommand</code>, <code>handleTestMap</code>, <code>handleTestPipes</code>, <code>runAllOrSign</code></td></tr>
+    <tr><td><strong>Core</strong></td><td><code>runAllOrSign</code></td><td><code>runPart0</code>..<code>runPart6</code>, <code>addSig</code></td></tr>
+    <tr><td><strong>Text/Util</strong></td><td><code>getCommandCode</code>, <code>textToInt</code>, <code>startPart</code>, <code>rnd</code></td><td><code>strCmp</code>, <code>strLen</code>, <code>nextRandom</code></td></tr>
+    <tr><td><strong>Part 0</strong></td><td><code>runPart0</code></td><td><code>computeParams</code>, <code>addSig</code></td></tr>
+    <tr><td><strong>Part 1</strong></td><td><code>runPart1</code> / <code>generateMohallas</code></td><td><code>computeParams</code>, <code>generateMohallas</code> (<code>startPart</code>, <code>rnd</code>, <code>codeExists</code>, <code>strCopy</code>), <code>computeSigP1</code>, <code>printPart1</code> (<code>typeToNum</code>, <code>addSig</code>)</td></tr>
+    <tr><td><strong>Part 2</strong></td><td><code>runPart2</code></td><td><code>computeParams</code>, <code>generateMohallas</code>, <code>sortPolicyAOrder</code> (<code>comesBeforeA</code>→<code>typeToNum</code>), <code>computePolicyA</code>, <code>applyLargestRemainder</code>, <code>computePolicyC</code>, <code>computeMeasures</code>, <code>sortDemandsAsc</code>, <code>binaryCountLE</code>, <code>linearCountLE</code>, <code>addSig</code>, <code>printPart2</code></td></tr>
+    <tr><td><strong>Part 3</strong></td><td><code>runPart3</code></td><td><code>computeParams</code>, <code>generateTanker</code>, <code>tankerV1</code>/<code>V2</code>/<code>V3</code> (self-recursive, <code>updateBestTanker</code>), <code>addSig</code>, <code>printPart3</code></td></tr>
+    <tr><td><strong>Part 4</strong></td><td><code>runPart4</code></td><td><code>computeParams</code>, <code>generateValleyMap</code> (<code>smoothHeightMap</code>, <code>myAbs</code>), <code>buildBasins</code> (<code>computeFlowMap</code>→<code>getDirOffsets</code>, <code>sortSinks</code>, <code>findSinkMemo</code>, <code>findSinkNoMemo</code>), <code>computeSigP4</code>, <code>printHeightAndFlow</code>, <code>printBasinSummary</code></td></tr>
+    <tr><td><strong>Part 5</strong></td><td><code>runPart5</code></td><td><code>computeParams</code>, <code>generatePipes</code>, <code>matMulMod</code>, <code>powerMatrixRec</code>, <code>computeKirchhoffPlans</code> (<code>detRec</code>), <code>countPlansRec</code> (<code>visitResRec</code>), <code>addSig</code>, <code>printPart5</code></td></tr>
+    <tr><td><strong>Part 6</strong></td><td><code>runPart6</code></td><td><code>computeParams</code>, <code>generateMohallas</code>, <code>generateValleyMap</code>, <code>buildBasins</code>, <code>encodeRLE</code> (<code>appendDigits</code>), <code>decodeAndVerifyRLE</code>, <code>computeBasinSupply</code> (<code>applyLargestRemainder</code>), <code>computeSigP6</code>, <code>printPart6</code></td></tr>
+    <tr><td><strong>Extra</strong></td><td><code>runFindCommand</code>, <code>handleTestMap</code>, <code>handleTestPipes</code></td><td><code>computeParams</code>, <code>generateMohallas</code>, <code>splitWords</code>, <code>textToSignedInt</code>, <code>buildBasins</code>, <code>computeKirchhoffPlans</code>, <code>countPlansRec</code>, print &amp; string utilities</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
